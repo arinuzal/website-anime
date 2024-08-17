@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+*, *::before, *::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.btn-clicked {
+    background-color: #4CAF50; /* Hijau */
+    color: white;
+  }
+  
+  .btn-default {
+    background-color: red; /* Merah */
+    color: white;
+  }
+
+.linear-gradient-text {
+    background: linear-gradient(to right, #0044cc, #0ea5e9);
+}
+
+.image-id {
+    width: 100%;
+    min-height: 300px;
+    max-height: 200px;
+    transition: .3s ease all;
+    -webkit-transition: .3s ease all;
+    -moz-transition: .3s ease all;
+    -ms-transition: .3s ease all;
+    -o-transition: .3s ease all;
+}
+
+img {
+    /* bebfore min-height 300px max-height 350px */
+    width: 100%;
+    min-height: 200px;
+    max-height: 250px;
+    transition: .3s ease all;
+    -webkit-transition: .3s ease all;
+    -moz-transition: .3s ease all;
+    -ms-transition: .3s ease all;
+    -o-transition: .3s ease all;
+}
+
+/* img:hover {
+    
+} */
+
+.parent {
+    /* transform: skewx(-5deg); */
+    clip-path: polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
+  
+}
+
+.parent:hover {
+    /* transform: scale(1.1);
+    transition: .5s ease all;
+    -webkit-transition: .3s ease all;
+    -moz-transition: .3s ease all;
+    -ms-transition: .3s ease all;
+    -o-transition: .3s ease all; */
+    
+    .icon {
+        opacity: 1;
+        visibility: visible;
+        transition: .5s ease all;
+        -webkit-transition: .3s ease all;
+        -moz-transition: .3s ease all;
+        -ms-transition: .3s ease all;
+        -o-transition: .3s ease all;
+    }
+    .child {
+        /* before height 160px */
+        overflow: hidden;
+        height: 110px;
+        transition: .5s ease all;
+        -webkit-transition: .3s ease all;
+        -moz-transition: .3s ease all;
+        -ms-transition: .3s ease all;
+        -o-transition: .3s ease all;
+    } 
+
+    .titleAnime {
+      height: 100px;  
+      max-height: none;
+      transition: .5s ease all;
+      -webkit-transition: .3s ease all;
+      -moz-transition: .3s ease all;
+      -ms-transition: .3s ease all;
+      -o-transition: .3s ease all;  
+    }
+}
+
+.picture-comment {
+    width: 30%;
+    min-height: 60px;
+    max-height: 80px;
+    border-radius: 50%;
+}
+
+.picture {
+    width: 100%;
+    min-height: 50px;
+    max-height: 70px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.picture:hover {
+    scale: 90%;
+}
+
+.pictureDashboard {
+    width: 70%;
+    min-height: 50px;
+    max-height: 200px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.pictureDashboard:hover {
+    scale: 90%;
+}
+
+.loading {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background:#0044cc;
+    -webkit-mask:radial-gradient(circle closest-side at 50% 40%,#0000 94%, #000);
+    transform-origin: 50% 40%;
+    animation: s5 0.5s infinite linear;
+  }
+  
+  @keyframes s5 {
+    100% {transform: rotate(1turn)}
+  }

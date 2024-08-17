@@ -1,0 +1,112 @@
+import { getAnimeResponse } from "@/libs/api-libs";
+import VideoPlayer from "@/components/Utilities/VideoPlayer";
+import Image from "next/image";
+import BookmarkButton from "@/components/AnimeList/BookmarkButton";
+import { authUserSession } from "@/libs/auth-libs";
+import prisma from "@/libs/prisma";
+import CommentInput from "@/components/AnimeList/CommentInput";
+import CommentBox from "@/components/AnimeList/CommentBox";
+
+const Page = async ({ params: { id } }) => {
+  const anime = await getAnimeResponse(`anime/${id}`);
+  const user = await authUserSession();
+  const bookmark = await prisma.bookmark.findFirst({
+    where: { user_email: user?.email, anime_mal_id: id },
+  });
+  // console.log(bookmark);
+  // console.log(user.user?.name)
+  return (
+    <div>
+      <div className="relative pt-4 pb-4 px-4">
+        <div className="text-color-primary flex justify-between items-center">
+          <h3 className="text-2xl text-color-primary">
+            {anime.data.title} - {anime.data.year}
+          </h3>
+        </div>
+        { user && (
+          <BookmarkButton
+            anime_image={anime.data.images.webp.image_url}
+            anime_title={anime.data.title}
+            anime_mal_id={id}
+            user_email={user.user?.email}
+          />
+        )}
+      </div>
+
+      <div className="sm:pb-0 pb-4 sm:pt-0 pt-4 flex items-center">
+        <div className="gap-2 pt-4 px-4 flex text-color-primary rounded border border-color-secondary lg:w-5/6 w-full">
+          <div className="flex-col flex sm:w-56 w-96 justify-center items-center border-r rounded gap-2">
+            <h3 className="bg-color-accent text-color-dark font-bold rounded px-3">
+              SCORE
+            </h3>
+            <p className="text-3xl">{anime.data.score}</p>
+            <p className="pb-2 sm:text-lg text-xs">
+              {anime.data.scored_by} users
+            </p>
+          </div>
+
+          <div className="sm:gap-3 gap-3 sm:pl-0 pl-3 flex pl-34 lg:overflow-x-hidden overflow-x-auto">
+            <div className="w-40 flex flex-col justify-center items-center gap-2">
+              <h3 className="bg-color-accent text-color-dark font-bold rounded px-3">
+                RANKED
+              </h3>
+              <p className="lg:text-xl text-base">#{anime.data.rank}</p>
+            </div>
+            <div className="w-40 flex flex-col justify-center items-center gap-2">
+              <h3 className="bg-color-accent text-color-dark font-bold rounded px-3">
+                POPULARITY
+              </h3>
+              <p className="lg:text-xl text-base">#{anime.data.popularity}</p>
+            </div>
+            <div className="w-40 flex flex-col justify-center items-center gap-2">
+              <h3 className="bg-color-accent text-color-dark font-bold rounded px-3">
+                MEMBERS
+              </h3>
+              <p className="lg:text-xl text-base">{anime.data.members}</p>
+            </div>
+            <div className="w-36 flex flex-col justify-center items-center gap-2">
+              <h3 className="bg-color-accent text-color-dark font-bold rounded px-3">
+                EPISODE
+              </h3>
+              <p className="lg:text-xl text-base">{anime.data.episodes}</p>
+            </div>
+            <div className="w-36 flex flex-col justify-center items-center gap-2">
+              <h3 className="bg-color-accent text-color-dark font-bold rounded px-3">
+                DURATION
+              </h3>
+              <p className="lg:text-xl text-base">{anime.data.duration}</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <VideoPlayer youtubeId={anime.data.trailer.youtube_id} />
+        </div>
+      </div>
+      <div className="relative pt-4 px-4 flex md:flex-nowrap flex-wrap gap-3 text-color-primary">
+        <Image
+          src={anime.data.images.webp.image_url}
+          alt={anime.data.images.jpg.image_url}
+          width={350}
+          height={350}
+          className="image-id w-full rounded sm md:object-cover object-contain"
+        />
+        <p className="text-justify text-xl">{anime.data.synopsis}</p>
+      </div>
+        <p className="text-2xl text-color-primary font-bold mt-4 ml-4">
+          Comment :
+        </p>
+      <div className="p-4">
+        <CommentBox anime_mal_id={id} />
+        {user && (
+          <CommentInput
+            username={user.user?.name}
+            anime_title={anime.data.title}
+            anime_mal_id={id}
+            user_email={user.user?.email}
+          />
+        )}
+      </div>
+    </div>
+  );
+};
+export default Page;
