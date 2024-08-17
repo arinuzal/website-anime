@@ -23,12 +23,13 @@ const Page = async ({ params: { id } }) => {
             {anime.data.title} - {anime.data.year}
           </h3>
         </div>
-        { user && (
+        {user && (
           <BookmarkButton
             anime_image={anime.data.images.webp.image_url}
             anime_title={anime.data.title}
             anime_mal_id={id}
             user_email={user.user?.email}
+            createBookmark={bookmark} 
           />
         )}
       </div>
