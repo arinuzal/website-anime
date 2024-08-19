@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, {useState } from "react";
 
 const BookmarkButton = ({
   anime_image,
@@ -10,17 +10,17 @@ const BookmarkButton = ({
   createBookmark
 }) => {  
 
-  const [isClicked, setIsClicked] = useState(createBookmark); // Tambahkan state untuk tombol Click
+  const [isBookmarked, setIsBookmarked] = useState(createBookmark); // Tambahkan state untuk createBookmark
   const [isLoading, setIsLoading] = useState(false); // Tambahkan state untuk status loading
 
   const handleBookmark = async (event) => {
     event.preventDefault();
-    setIsLoading(true); 
+    
+    setIsLoading(true);
 
-     try {
-      
+     try {    
       const data = { anime_image, anime_title, anime_mal_id, user_email };
-      const method = isClicked ? "DELETE" : "POST";
+      const method = isBookmarked ? "DELETE" : "POST";
       
       const response = await fetch("/api/v1/bookmark", {
         method: method,
@@ -33,9 +33,9 @@ const BookmarkButton = ({
       const bookmark = await response.json();
       console.log(bookmark);
       
-      // Menangani hasil dari API jika perlu
+      // Menangani hasil dari API
       if ((method === "POST" && bookmark.isCreated) || (method === "DELETE" && bookmark.isDeleted)) {
-        setIsClicked(!isClicked);
+        setIsBookmarked(!isBookmarked);
       } else {
         alert("Error handling bookmark");
       }
@@ -44,7 +44,9 @@ const BookmarkButton = ({
       console.error("Error creating bookmark:", error);
     } finally {
       // Mengatur status loading kembali ke false
-      setIsLoading(false);
+      setTimeout(function(){
+        setIsLoading(false);
+      },2000)
     }  
   }
 
@@ -54,11 +56,11 @@ const BookmarkButton = ({
       onClick={handleBookmark}
       disabled={isLoading}
       className={`mt-2 text-lg text-color-primary bg-color-secondary px-2 rounded hover:bg-color-accent transition-all 
-        ${isClicked ? `btn-clicked` : `btn-default`}`}
+        ${isBookmarked ? `btn-clicked` : `btn-default`}`}
         >
         {isLoading
           ? "Loading..."
-          : isClicked 
+          : isBookmarked
           ? "Bookmarked"
           : "Add To Bookmark"}
       </button>
