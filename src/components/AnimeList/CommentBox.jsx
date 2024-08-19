@@ -7,7 +7,7 @@ const CommentBox = async ({ anime_mal_id }) => {
     console.log(user);
    
   return (
-    <div className="grid grid-cols-4 gap-4">
+    <div className="grid md:grid-cols-4 grid-cols-2 gap-4">
       {comments.map((comment) => {
         return (
           <div key={comment.id} className="border-2 border-color-accent rounded p-2">
