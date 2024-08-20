@@ -10,12 +10,12 @@
 }
 
 .btn-clicked {
-    background-color: #4CAF50; /* Hijau */
+    background-color: #27AE60; /* Hijau */
     color: white;
   }
   
   .btn-default {
-    background-color: red; /* Merah */
+    background-color: #E74C3C; /* Merah */
     color: white;
   }
 
