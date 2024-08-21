@@ -13,8 +13,6 @@ const Page = async ({ params: { id } }) => {
   const bookmark = await prisma.bookmark.findFirst({
     where: { user_email: user?.email, anime_mal_id: id },
   });
-  // console.log(bookmark);
-  // console.log(user.user?.name)
   return (
     <div>
       <div className="relative pt-4 pb-4 px-4">

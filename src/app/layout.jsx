@@ -1,3 +1,4 @@
+import Footer from "@/components/Footer";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import { Gabarito } from "next/font/google";
@@ -21,6 +22,7 @@ export default function RootLayout({ children }) {
           <div></div>
           {children}
         </div>
+        <Footer />
       </body>
     </html>
   );
