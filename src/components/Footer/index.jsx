@@ -1,6 +1,10 @@
-"use client"
+"use client";
 
-import { DiscordLogo, InstagramLogo, LinkedinLogo } from "@phosphor-icons/react";
+import {
+  DiscordLogo,
+  InstagramLogo,
+  LinkedinLogo,
+} from "@phosphor-icons/react";
 
 const Footer = () => {
   return (
@@ -10,9 +14,30 @@ const Footer = () => {
         <p className="text-xl">Follow Us :</p>
       </div>
       <div className="flex justify-center items-center mt-2 gap-2">
-        <LinkedinLogo size={32} />
-        <InstagramLogo size={32} />
+        <a
+          className="hover:text-color-accent rounded transition-all"
+          href="https://www.linkedin.com/in/arinuzal-rama-desta-a3419427b/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <LinkedinLogo size={32} />
+        </a>
+        <a
+          className="hover:text-color-accent rounded transition-all"
+          href="https://discord.gg/eY4dQ8ztKj"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
         <DiscordLogo size={32} />
+        </a>
+        <a
+          className="hover:text-color-accent rounded transition-all"
+          href="https://www.instagram.com/arinuzalrd"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+        <InstagramLogo size={32} />
+        </a>
       </div>
       <nav className="bg-color-tersier h-48 gap-4">
         <ul className="flex justify-around items-center mt-12 h-full w-full">
@@ -22,7 +47,7 @@ const Footer = () => {
             </a>
             <div className="w-60">
               <div className="bg-color-secondary w-full h-1"></div>
-              <p>RamAnimeList-kumpulan-kumpulan anime populer lengkap</p>
+              <p>RamAnimeList - a complete collection of popular anime.</p>
             </div>
           </li>
           <li className="">
@@ -31,7 +56,7 @@ const Footer = () => {
             </a>
             <div className="w-60">
               <div className="bg-color-secondary w-full h-1"></div>
-              <p>Simpan dan Bookmark halaman RamAnimeList yaa!</p>
+              <p>Save and bookmark the RamAnimeList page!</p>
             </div>
           </li>
           <li className="whitespace-normal">
@@ -40,7 +65,7 @@ const Footer = () => {
             </a>
             <div className="w-60">
               <div className="bg-color-secondary w-full h-1"></div>
-              <p>Kami menghargai, menjaga privasi dan data anda</p>
+              <p>We value and protect your privacy and data.</p>
             </div>
           </li>
         </ul>
