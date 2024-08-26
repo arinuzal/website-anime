@@ -1,10 +1,10 @@
 import Link from "next/link";
 
-const ReleaseSchedule = () => {
+const SeasonalAnime = () => {
   return (
     <div className="font-bold text-lg text-color-primary bg-color-dark px-6 py-3 hover:bg-color-accent transition-all">
-      <Link href="/navbar/releaseSchedule">RELEASE SCHEDULE</Link>
+      <Link href="/navbar/seasonalAnime">SEASONAL ANIME</Link>
     </div>
   );
 };
-export default ReleaseSchedule;
+export default SeasonalAnime;

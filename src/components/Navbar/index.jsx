@@ -3,12 +3,12 @@ import InputSearch from "./InputSearch";
 import UserActionButton from "./UserActionButton";
 import Back from "./Back";
 import ListAnime from "./ListAnime";
-import ReleaseSchedule from "./ReleaseSchedule";
 import GenreList from "./GenreList";
 import FanPage from "./FanPage";
 import OnGoingAnime from "./OnGoingAnime";
 import Image from "next/image";
 import { authUserSession } from "@/libs/auth-libs";
+import SeasonalAnime from "./SeasonalAnime";
 
 const Navbar = async () => {
   const dataUser = await authUserSession();
@@ -41,7 +41,7 @@ const Navbar = async () => {
         <Back />
         <ListAnime />
         <OnGoingAnime />
-        <ReleaseSchedule />
+        <SeasonalAnime />
         <GenreList />
         <FanPage />
         <InputSearch />
