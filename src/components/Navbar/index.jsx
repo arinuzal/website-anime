@@ -12,12 +12,9 @@ import { authUserSession } from "@/libs/auth-libs";
 
 const Navbar = async () => {
   const dataUser = await authUserSession();
-  // const mapUser = dataUser.user
-  // console.log(dataUser)
 
   return (
     <div>
-      {/* mt-8 mb-10*/}
       <header className="bg-color-dark flex justify-center items-center p-3 h-28">
         {dataUser ? (
           <Link href="/users/dashboard" className="absolute left-8 top-6">
@@ -49,7 +46,6 @@ const Navbar = async () => {
         <FanPage />
         <InputSearch />
       </nav>
-      {/* <div className="bg-color-accent w-full h-2 mb-4"></div> */}
     </div>
   );
 };

@@ -8,9 +8,8 @@ const Page = async () => {
     "recommendations/anime",
     "entry"
   );
-  // let recommendationsAnime2 = await getAnimeResponse("anime", "limit=10");
   recommendationsAnime = reproduce(recommendationsAnime, 10)
-  // console.log(recommendationsAnime);
+  
   return (
     <>
       {/* Anime Most Popular */}
