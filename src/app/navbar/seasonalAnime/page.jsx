@@ -1,38 +1,23 @@
-"use client"
-
-import Pagination from "@/components/Utilities/Pagination";
 import { getAnimeResponse } from "@/libs/api-libs";
-import { useEffect, useState } from "react";
+import Link from "next/link";
 
 const Page = async () => {
-  const [page, setPage] = useState(1)
-  const [seasonsAnime, setseasonsAnime] = useState([])
-
-  const fetchData = async () => {
-     const anime = await getAnimeResponse("seasons", `page=${page}`)
-     setseasonsAnime(anime)
-} 
-
-  useEffect(() => {
-     fetchData()
-  }, [page])
+  const anime = await getAnimeResponse("seasons");
 
   return (
-    <div className="text-color-primary">
-      {seasonsAnime.data.map((seasonAnime) => {
+    <div className="grid grid-cols-5 gap-4 text-color-primary px-10">
+      {anime.data.map((seasonsAnime) => {
         return (
-          <div href="/">
+          <Link href={`/seasons/${seasonsAnime.year}/${seasonsAnime.seasons}`} className="gap-4">
             <h3 className="text-color-primary hover:text-color-accent transition-all">
-              {seasonAnime.year}
+              {seasonsAnime.year}
             </h3>
-          </div>
+            <h3 className="text-color-primary hover:text-color-accent transition-all">
+              {seasonsAnime.seasons} 
+            </h3>
+          </Link>
         );
       })}
-      <Pagination
-        page={page}
-        lastPage={seasonsAnime.pagination?.last_visible_page}
-        setPage={setPage}
-      />
     </div>
   );
 };
