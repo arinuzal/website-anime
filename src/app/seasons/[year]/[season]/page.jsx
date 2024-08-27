@@ -1,18 +1,18 @@
 "use client";
 
 import AnimeList from "@/components/AnimeList";
+import HeaderMenu from "@/components/Utilities/HeaderMenu";
 import Pagination from "@/components/Utilities/Pagination";
 import { getAnimeResponse } from "@/libs/api-libs";
 import { useEffect, useState } from "react";
 
-const Page = async ({ params: { year, seasons } }) => {
+const Page = async ({ params: { year, season } }) => {
   const [page, setPage] = useState(1);
   const [seasonsAnime, setseasonsAnime] = useState([]);
-  
+
   const fetchData = async () => {
-    const anime = await getAnimeResponse(`seasons/${year}/${seasons}`);
+    const anime = await getAnimeResponse(`seasons/${year}/${season}`);
     setseasonsAnime(anime);
-    console.log(anime)
   };
   useEffect(() => {
     fetchData();
@@ -20,6 +20,7 @@ const Page = async ({ params: { year, seasons } }) => {
 
   return (
     <div className="text-color-primary">
+      <HeaderMenu title={`${year} ${season} #${page}`} />
       <AnimeList api={seasonsAnime} />
       <Pagination
         page={page}

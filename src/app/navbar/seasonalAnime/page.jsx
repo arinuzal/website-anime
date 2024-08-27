@@ -19,7 +19,7 @@ const Page = async () => {
                 {seasonsAnime.year}
               </h3>
               <div className="flex justify-center items-center">
-              <h3 className="text-color-primary">
+              <h3 className="text-color-primary tracking-wide">
                 {seasonsAnime.seasons}
               </h3>
               </div>
