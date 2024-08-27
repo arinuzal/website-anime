@@ -11,8 +11,8 @@ const Page = () => {
    const [topAnime, setTopAnime] = useState([])
 
    const fetchData = async () => {
-      const popularAnime = await getAnimeResponse("top/anime", `page=${page}`)
-      setTopAnime(popularAnime)
+      const anime = await getAnimeResponse("top/anime", `page=${page}`)
+      setTopAnime(anime)
  } 
 
    useEffect(() => {
@@ -21,7 +21,7 @@ const Page = () => {
 
    return (
     <>
-    <HeaderMenu title={`Top Anime Popular #${page}`}/>
+    <HeaderMenu title={`Top Anime #${page}`}/>
     <AnimeList api={topAnime} />
     <Pagination
      page={page}

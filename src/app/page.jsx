@@ -3,7 +3,7 @@ import Header from "@/components/AnimeList/Header";
 import { getAnimeResponse, getNestedAnimeResponse, reproduce } from "../libs/api-libs";
 
 const Page = async () => {
-  const topAnime = await getAnimeResponse("top/anime", "limit=10");
+  const anime = await getAnimeResponse("top/anime", "limit=10");
   let recommendationsAnime = await getNestedAnimeResponse(
     "recommendations/anime",
     "entry"
@@ -12,17 +12,15 @@ const Page = async () => {
   
   return (
     <>
-      {/* Anime Most Popular */}
       <section>
         <Header
           title="Top Anime"
-          linkHref="/populerAnime"
+          linkHref="/animeList"
           linkTitle="View more"
         />
-        <AnimeList api={topAnime} />
+        <AnimeList api={anime} />
       </section>
 
-      {/* Anime Rekommendation */}
       <section className="pt-10">
         <Header title="Recommendations" />
         <AnimeList api={recommendationsAnime} />

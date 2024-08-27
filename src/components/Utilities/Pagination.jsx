@@ -44,13 +44,11 @@ const Pagination = ({ page, lastPage, setPage }) => {
 
   const linkNumberLastPage = () => {
     setPage((numberState) => numberState - numberState + lastPage)
-
-    // lastPage()
     scrollTop();
   };
 
   return (
-    <div className="flex justify-center items-center py-5 px-2 gap-3 text-color-primary text-2xl">
+    <div className="flex justify-center items-center pt-12 px-2 gap-3 text-color-primary text-2xl">
 
       <p>Pages</p>
  
