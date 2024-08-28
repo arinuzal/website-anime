@@ -4,26 +4,53 @@ import Link from "next/link";
 
 const Page = async () => {
   const anime = await getAnimeResponse("seasons");
+  console.log(anime);
 
   return (
     <>
       <Header title="Seasonal Anime" />
-      <div className="flex flex-col grid grid-cols-5 gap-4 text-color-primary px-10 py-4">
+      <div className="flex flex-col grid grid-cols-4 gap-4 text-color-primary px-10 py-4  ">
         {anime.data.map((seasonsAnime) => {
           return (
-            <Link
-              href={`/seasons/${seasonsAnime.year}/${seasonsAnime.seasons}`}
-              className="gap-4 px-2 bg-color-tersier hover:bg-color-accent transition-all"
-            >
-              <h3 className="text-color-primary">
-                {seasonsAnime.year}
-              </h3>
-              <div className="flex justify-center items-center">
-              <h3 className="text-color-primary tracking-wide">
-                {seasonsAnime.seasons}
-              </h3>
+            <div className="gap-4 bg-color-tersier">
+              <div className="flex flex-col">
+                <h1 className="text-xl text-color-primary bg-color-secondary text-center">
+                  Seosonal {seasonsAnime.year}
+                </h1>
+                {seasonsAnime.seasons[0] && (
+                  <Link
+                    href={`/seasons/${seasonsAnime.year}/${seasonsAnime.seasons[0]}`}
+                    className="text-color-primary tracking-wide hover:text-color-accent transition-all"
+                  >
+                    -{seasonsAnime.seasons[0]}
+                  </Link>
+                )}
+                {seasonsAnime.seasons[1] && (
+                  <Link
+                    href={`/seasons/${seasonsAnime.year}/${seasonsAnime.seasons[1]}`}
+                    className="text-color-primary tracking-wide hover:text-color-accent transition-all"
+                  >
+                    -{seasonsAnime.seasons[1]}
+                  </Link>
+                )}
+                {seasonsAnime.seasons[2] && (
+                  <Link
+                    href={`/seasons/${seasonsAnime.year}/${seasonsAnime.seasons[2]}`}
+                    className="text-color-primary tracking-wide hover:text-color-accent transition-all"
+                  >
+                    -{seasonsAnime.seasons[2]}
+                  </Link>
+                )}
+                {seasonsAnime.seasons[3] && (
+                  <Link
+                    href={`/seasons/${seasonsAnime.year}/${seasonsAnime.seasons[3]}`}
+                    className="text-color-primary tracking-wide hover:text-color-accent transition-all"
+                  >
+                    -{seasonsAnime.seasons[3]}
+                  </Link>
+                )}
               </div>
-            </Link>
+            </div>
           );
         })}
       </div>

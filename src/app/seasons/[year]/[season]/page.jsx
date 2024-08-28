@@ -20,7 +20,7 @@ const Page = async ({ params: { year, season } }) => {
 
   return (
     <div className="text-color-primary">
-      <HeaderMenu title={`${year} ${season} #${page}`} />
+      <HeaderMenu title={`${season} ${year} #${page}`} />
       <AnimeList api={seasonsAnime} />
       <Pagination
         page={page}
