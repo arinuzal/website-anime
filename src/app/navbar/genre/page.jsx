@@ -4,7 +4,6 @@ import Link from "next/link";
 
 const Page = async () => {
   const anime = await getAnimeResponse("genres/anime");
-  console.log(anime)
 
   return (
     <>
@@ -12,7 +11,7 @@ const Page = async () => {
       <div className="grid md:grid-cols-5 sm:grid-cols-4 grid-cols-3 gap-1 pl-24 py-4">
         {anime.data.map((genreAnime) => {
           return (
-            <Link href={genreAnime.url}>
+            <Link href="/">
               <h3 className="text-lg text-color-primary hover:text-color-accent transition-all">
                 {genreAnime.name}
               </h3>

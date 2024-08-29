@@ -20,7 +20,7 @@ const Page = async () => {
                 {seasonsAnime.seasons[0] && (
                   <Link
                     href={`/seasons/${seasonsAnime.year}/${seasonsAnime.seasons[0]}`}
-                    className="text-color-primary tracking-wide hover:text-color-accent transition-all"
+                    className="text-lg text-color-primary tracking-wide hover:text-color-accent transition-all"
                   >
                     -{seasonsAnime.seasons[0]}
                   </Link>
@@ -28,7 +28,7 @@ const Page = async () => {
                 {seasonsAnime.seasons[1] && (
                   <Link
                     href={`/seasons/${seasonsAnime.year}/${seasonsAnime.seasons[1]}`}
-                    className="text-color-primary tracking-wide hover:text-color-accent transition-all"
+                    className="text-lg text-color-primary tracking-wide hover:text-color-accent transition-all"
                   >
                     -{seasonsAnime.seasons[1]}
                   </Link>
@@ -36,7 +36,7 @@ const Page = async () => {
                 {seasonsAnime.seasons[2] && (
                   <Link
                     href={`/seasons/${seasonsAnime.year}/${seasonsAnime.seasons[2]}`}
-                    className="text-color-primary tracking-wide hover:text-color-accent transition-all"
+                    className="text-lg text-color-primary tracking-wide hover:text-color-accent transition-all"
                   >
                     -{seasonsAnime.seasons[2]}
                   </Link>
@@ -44,7 +44,7 @@ const Page = async () => {
                 {seasonsAnime.seasons[3] && (
                   <Link
                     href={`/seasons/${seasonsAnime.year}/${seasonsAnime.seasons[3]}`}
-                    className="text-color-primary tracking-wide hover:text-color-accent transition-all"
+                    className="text-lg text-color-primary tracking-wide hover:text-color-accent transition-all"
                   >
                     -{seasonsAnime.seasons[3]}
                   </Link>
