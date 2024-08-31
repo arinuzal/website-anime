@@ -20,7 +20,7 @@ const Page = async ({ params: { id, genres } }) => {
 
   return (
     <div className="text-color-primary">
-      <HeaderMenu title={`${id} ${genre} #${page}`} />
+      <HeaderMenu title={`${id} ${genres} #${page}`} />
       <AnimeList api={genreAnime} />
       <Pagination
         page={page}
