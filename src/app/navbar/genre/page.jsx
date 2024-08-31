@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const Page = async () => {
   const anime = await getAnimeResponse("genres/anime");
-
+  console.log(anime)
   return (
     <>
       <Header title="Genre Anime" />
