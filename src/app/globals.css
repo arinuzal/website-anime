@@ -23,15 +23,53 @@
     background: linear-gradient(to right, #0044cc, #0ea5e9);
 }
 
-.image-id {
-    width: 17%;
-    min-height: 300px;
-    max-height: 200px;
-    transition: .3s ease all;
-    -webkit-transition: .3s ease all;
-    -moz-transition: .3s ease all;
-    -ms-transition: .3s ease all;
-    -o-transition: .3s ease all;
+.anime-info {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .info-item {
+    display: flex;
+    justify-content: space-between; /* Memisahkan label dan nilai */
+    font-size: large;
+  }
+  
+  .label {
+    font-weight: bold;
+    min-width: 150px; /* Lebar tetap untuk label */
+  }
+  
+  .value {
+    flex: 1; /* Membiarkan nilai mengambil ruang yang tersisa */
+  }
+
+
+@media (min-width: 640px) {
+    .image-id {
+        object-fit: contain;
+        width: 100%;
+        min-height: 300px;
+        max-height: 200px;
+        transition: .3s ease all;
+        -webkit-transition: .3s ease all;
+        -moz-transition: .3s ease all;
+        -ms-transition: .3s ease all;
+        -o-transition: .3s ease all;
+    }
+}
+
+@media (min-width: 1024px) {
+    .image-id {
+        object-fit: cover;
+        width: 18%;
+        min-height: 300px;
+        max-height: 200px;
+        transition: .3s ease all;
+        -webkit-transition: .3s ease all;
+        -moz-transition: .3s ease all;
+        -ms-transition: .3s ease all;
+        -o-transition: .3s ease all;
+    }
 }
 
 img {

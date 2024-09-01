@@ -13,6 +13,16 @@ const Page = async ({ params: { id } }) => {
   const bookmark = await prisma.bookmark.findFirst({
     where: { user_email: user?.email, anime_mal_id: id },
   });
+  const producersString = anime.data.producers
+    .map((producersAnime) => producersAnime.name)
+    .join(", ");
+  const studiosString = anime.data.studios
+    .map((studiosAnime) => studiosAnime.name)
+    .join(", ");
+  const genresString = anime.data.genres
+    .map((genresAnime) => genresAnime.name)
+    .join(", ");
+  console.log(anime);
 
   return (
     <div>
@@ -41,10 +51,10 @@ const Page = async ({ params: { id } }) => {
             </h3>
             {anime.data.score && <p className="text-3xl">{anime.data.score}</p>}
             {anime.data.scored_by ? (
-              <p className="sm:text-lg text-xs">
-                {anime.data.scored_by} users
-              </p>
-            ) : <p className="lg:text-xl text-base">Unknown</p>}
+              <p className="sm:text-lg text-xs">{anime.data.scored_by} users</p>
+            ) : (
+              <p className="lg:text-xl text-base">Unknown</p>
+            )}
           </div>
 
           <div className="sm:gap-3 gap-3 sm:pl-0 pl-3 flex pl-34 lg:overflow-x-hidden overflow-x-auto">
@@ -54,7 +64,9 @@ const Page = async ({ params: { id } }) => {
               </h3>
               {anime.data.rank ? (
                 <p className="lg:text-xl text-base">#{anime.data.rank}</p>
-              ) : <p className="lg:text-xl text-base">Unknown</p>}
+              ) : (
+                <p className="lg:text-xl text-base">Unknown</p>
+              )}
             </div>
             <div className="w-40 flex flex-col justify-center items-center gap-2">
               <h3 className="bg-color-accent text-color-dark font-bold rounded px-3">
@@ -62,7 +74,9 @@ const Page = async ({ params: { id } }) => {
               </h3>
               {anime.data.popularity ? (
                 <p className="lg:text-xl text-base">#{anime.data.popularity}</p>
-              ) : <p className="lg:text-xl text-base">Unknown</p>}
+              ) : (
+                <p className="lg:text-xl text-base">Unknown</p>
+              )}
             </div>
             <div className="w-40 flex flex-col justify-center items-center gap-2">
               <h3 className="bg-color-accent text-color-dark font-bold rounded px-3">
@@ -70,7 +84,9 @@ const Page = async ({ params: { id } }) => {
               </h3>
               {anime.data.members ? (
                 <p className="lg:text-xl text-base">{anime.data.members}</p>
-              ) : <p className="lg:text-xl text-base">Unknown</p>}
+              ) : (
+                <p className="lg:text-xl text-base">Unknown</p>
+              )}
             </div>
             <div className="w-36 flex flex-col justify-center items-center gap-2">
               <h3 className="bg-color-accent text-color-dark font-bold rounded px-3">
@@ -78,15 +94,19 @@ const Page = async ({ params: { id } }) => {
               </h3>
               {anime.data.episodes ? (
                 <p className="lg:text-xl text-base">{anime.data.episodes}</p>
-              ) : <p className="lg:text-xl text-base">Unknown</p>}
+              ) : (
+                <p className="lg:text-xl text-base">Unknown</p>
+              )}
             </div>
             <div className="w-36 flex flex-col justify-center items-center gap-2">
               <h3 className="bg-color-accent text-color-dark font-bold rounded px-3">
                 DURATION
               </h3>
-              {anime.data.duration ? 
+              {anime.data.duration ? (
                 <p className="lg:text-xl text-base">{anime.data.duration}</p>
-               : <p className="text-color-primary">Unknown</p>}
+              ) : (
+                <p className="text-color-primary">Unknown</p>
+              )}
             </div>
           </div>
         </div>
@@ -94,15 +114,64 @@ const Page = async ({ params: { id } }) => {
           <VideoPlayer youtubeId={anime.data.trailer.youtube_id} />
         </div>
       </div>
-      <div className="relative pt-4 px-4 flex md:flex-nowrap flex-wrap gap-3 text-color-primary">
-        <Image
-          src={anime.data.images.webp.image_url}
-          alt={anime.data.images.jpg.image_url}
-          width={350}
-          height={350}
-          className="image-id w-full rounded sm md:object-cover object-contain"
-        />
-        <p className="text-justify text-xl">{anime.data.synopsis}</p>
+      <div className="w-full">
+        <div className="pt-4 px-4 flex md:flex-nowrap flex-wrap gap-3 text-color-primary">
+          <Image
+            src={anime.data.images.webp.image_url}
+            alt={anime.data.images.jpg.image_url}
+            width={350}
+            height={350}
+            className="image-id rounded object-contain"
+          />
+
+          <div className="anime-info">
+            <div className="info-item">
+              <span className="label">Title</span>
+              <span className="value">:{anime.data.title_english}</span>
+            </div>
+
+            <div className="info-item">
+              <span className="label">Japanese</span>
+              <span className="value">:{anime.data.title_japanese}</span>
+            </div>
+            <div className="info-item">
+              <span className="label">Type</span>
+              <span className="value">:{anime.data.type}</span>
+            </div>
+            <div className="info-item">
+              <span className="label">Source</span>
+              <span className="value">:{anime.data.source}</span>
+            </div>
+            <div className="info-item">
+              <span className="label">Producers</span>
+              <span className="value">:{producersString}</span>
+            </div>
+            <div className="info-item">
+              <span className="label">Status</span>
+              <span className="value">:{anime.data.status}</span>
+            </div>
+            <div className="info-item">
+              <span className="label">Aired</span>
+              <span className="value">:{anime.data.aired.string}</span>
+            </div>
+            <div className="info-item">
+              <span className="label">Season</span>
+              <span className="value">:{anime.data.season}</span>
+            </div>
+            <div className="info-item">
+              <span className="label">Studio</span>
+              <span className="value">:{studiosString}</span>
+            </div>
+            <div className="info-item">
+              <span className="label">Genre</span>
+              <span className="value">:{genresString}</span>
+            </div>
+          </div>
+        </div>
+
+        <p className="pt-4 px-4 text-color-primary text-justify text-xl">
+          {anime.data.synopsis}
+        </p>
       </div>
       <p className="text-2xl text-color-primary font-bold mt-4 ml-4">
         Comment :
