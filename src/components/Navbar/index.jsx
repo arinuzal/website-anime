@@ -3,12 +3,12 @@ import InputSearch from "./InputSearch";
 import UserActionButton from "./UserActionButton";
 import Back from "./Back";
 import ListAnime from "./ListAnime";
-import GenreList from "./GenreList";
 import FanPage from "./FanPage";
-import OnGoingAnime from "./OnGoingAnime";
 import Image from "next/image";
 import { authUserSession } from "@/libs/auth-libs";
+import UpComingAnime from "./UpcomingAnime";
 import SeasonalAnime from "./SeasonalAnime";
+import OnGoingAnime from "./OnGoingAnime";
 
 const Navbar = async () => {
   const dataUser = await authUserSession();
@@ -40,9 +40,9 @@ const Navbar = async () => {
       <nav className="relative pl-4 mb-4 bg-color-dark flex items-center md:flex-row flex-col">
         <Back />
         <ListAnime />
+        <UpComingAnime />
         <OnGoingAnime />
         <SeasonalAnime />
-        <GenreList />
         <FanPage />
         <InputSearch />
       </nav>
