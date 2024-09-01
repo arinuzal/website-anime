@@ -4,7 +4,6 @@ import { getAnimeResponse } from "@/libs/api-libs";
 
 const Page = async () => {
   const anime = await getAnimeResponse("seasons/upcoming");
-  console.log(anime);
 
   return (
     <div>

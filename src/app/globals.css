@@ -10,12 +10,12 @@
 }
 
 .btn-clicked {
-    background-color: #27AE60; /* Hijau */
+    background-color: #27AE60; 
     color: white;
   }
   
   .btn-default {
-    background-color: #FF4C4C; /* Merah */
+    background-color: #FF4C4C; 
     color: white;
   }
 
@@ -24,7 +24,7 @@
 }
 
 .image-id {
-    width: 100%;
+    width: 17%;
     min-height: 300px;
     max-height: 200px;
     transition: .3s ease all;
@@ -35,7 +35,6 @@
 }
 
 img {
-    /* bebfore min-height 300px max-height 350px */
     width: 100%;
     min-height: 200px;
     max-height: 250px;
@@ -46,12 +45,7 @@ img {
     -o-transition: .3s ease all;
 }
 
-/* img:hover {
-    
-} */
-
 .parent {
-    /* transform: skewx(-5deg); */
     clip-path: polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
   
 }
@@ -74,7 +68,6 @@ img {
         -o-transition: .3s ease all;
     }
     .child {
-        /* before height 160px */
         overflow: hidden;
         height: 110px;
         transition: .5s ease all;
