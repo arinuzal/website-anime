@@ -14,10 +14,14 @@ const Page = async () => {
             <div key={index} className="bg-color-tersier">
               <div className="flex flex-col">
                 <h1 className="text-xl text-color-primary bg-color-secondary text-center">
-                  Seasonal <span className="text-color-primary2">{dataAnime.year}</span>
+                  <span className="text-color-dark">Seasonal</span>
+                  {dataAnime.year}
                 </h1>
                 {dataAnime.seasons.map((seasonsAnime, index) => (
-                  <div key={index} className="flex justify-center items-center p-1">
+                  <div
+                    key={index}
+                    className="flex justify-center items-center p-1"
+                  >
                     <Link
                       href={`/seasons/${dataAnime.year}/${seasonsAnime}`}
                       className="text-lg text-color-primary tracking-wide hover:text-color-accent transition-all"
