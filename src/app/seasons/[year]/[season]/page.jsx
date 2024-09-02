@@ -11,7 +11,7 @@ const Page = async ({ params: { year, season } }) => {
   const [seasonsAnime, setseasonsAnime] = useState([]);
 
   const fetchData = async () => {
-    const anime = await getAnimeResponse(`seasons/${year}/${season}`);
+    const anime = await getAnimeResponse(`seasons/${year}/${season}`, `page=${page}`);
     setseasonsAnime(anime);
   };
   useEffect(() => {
