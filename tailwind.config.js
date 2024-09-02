@@ -12,7 +12,7 @@ module.exports = {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
-          'linear-gradient': 'linear-gradient(to right, #0044cc, #003366)', // biru langit dan biru gelap
+          'linear-gradient': 'linear-gradient(to right, #0044cc, #003366)',
       },
     },
     colors: {
