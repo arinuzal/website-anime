@@ -9,23 +9,21 @@ const Page = async ({ id }) => {
   const bookmark = await prisma.bookmark.findMany({
     where: { user_email: user?.email, anime_mal_id: id },
   });
-  // console.log({ bookmark });
 
   return (
-    <section className="mt-4 px-4">
+    <section className="mt-8 px-10">
       <Header title="Bookmark" />
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4">
         {bookmark.map((book, index) => {
           return (        
-            <Link key={index} href={`/anime/${book.anime_mal_id}`} className="relative">
+            <Link key={index} href={`/anime/${book.anime_mal_id}`} className="relative w-64">
               <Image
                 src={book.anime_image}
                 alt="..." 
                 width={350}
                 height={350}
-                className="w-full"
               />
-              <div className="absolute flex justify-center items-center bottom-0 w-full bg-color-secondary h-16">
+              <div className="absolute flex justify-center items-center bottom-0 w-full bg-color-dark bg-opacity-80 h-16">
                 <h5 className="text-color-primary text-xl text-center">
                  {book.anime_title}
                 </h5>

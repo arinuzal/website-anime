@@ -6,9 +6,9 @@ import Link from "next/link";
 const Page = async () => {
   const user = await authUserSession();
   const comments = await prisma.comment.findMany({
-    where: { user_email: user.user.email },    
+    where: { user_email: user.user.email },
   });
-  
+
   return (
     <section className="mt-4 px-4">
       <Header title="Comment" />
