@@ -89,13 +89,6 @@ img {
 }
 
 .parent:hover {
-    /* transform: scale(1.1);
-    transition: .5s ease all;
-    -webkit-transition: .3s ease all;
-    -moz-transition: .3s ease all;
-    -ms-transition: .3s ease all;
-    -o-transition: .3s ease all; */
-    
     .icon {
         opacity: 1;
         visibility: visible;

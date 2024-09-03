@@ -14,8 +14,7 @@ const Page = async () => {
             <div key={index} className="bg-color-tersier">
               <div className="flex flex-col">
                 <h1 className="text-xl text-color-primary bg-color-secondary text-center">
-                  <span className="text-color-dark">Seasonal</span>
-                  {dataAnime.year}
+                  Seasonal {dataAnime.year}
                 </h1>
                 {dataAnime.seasons.map((seasonsAnime, index) => (
                   <div
