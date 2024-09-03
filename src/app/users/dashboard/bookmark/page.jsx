@@ -16,12 +16,13 @@ const Page = async ({ id }) => {
       <div className="grid sm:grid-cols-2 lg:grid-cols-4">
         {bookmark.map((book, index) => {
           return (        
-            <Link key={index} href={`/anime/${book.anime_mal_id}`} className="relative w-64">
+            <Link key={index} href={`/anime/${book.anime_mal_id}`} className="relative w-64 hover:scale-105 transition-all">
               <Image
                 src={book.anime_image}
                 alt="..." 
                 width={350}
                 height={350}
+                className=""
               />
               <div className="absolute flex justify-center items-center bottom-0 w-full bg-color-dark bg-opacity-80 h-16">
                 <h5 className="text-color-primary text-xl text-center">
