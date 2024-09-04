@@ -18,14 +18,11 @@ module.exports = {
     colors: {
       color: {
         primary: '#eeeeee',
-        primary2: '#9ca3af',
         accent: '#0044cc',
-        accent2: '#facc15',
         secondary: '#273444',
         tersier: "#0f172a",
         dark: '#030712',
-        maroon: '#800000',
-        aqua: '#00FFFF',
+        gray: '#475569',
       }
     }
   },

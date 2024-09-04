@@ -146,9 +146,6 @@ img {
     cursor: pointer;
 }
 
-.pictureDashboard:hover {
-    scale: 90%;
-}
 
 .loading {
     width: 100px;
