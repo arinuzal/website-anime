@@ -11,11 +11,11 @@ const AnimeList = ({ api }) => {
         return (
           <Link
             href={`/anime/${anime.mal_id}`}
-            className="parent hover:opacity-1 w-full h-full group-hover:[&:not(:hover)]:opacity-30 transition-all relative flex justify-center items-center cursor-pointer text-color-primary"
+            className="parentAnime hover:opacity-1 w-full h-full group-hover:[&:not(:hover)]:opacity-30 transition-all relative flex justify-center items-center cursor-pointer text-color-primary"
             key={index}
           >
             <Image
-              className="mt-4"
+              className="imageAnime mt-4"
               src={anime.images.webp.image_url}
               alt="... "
               width={350}
@@ -35,7 +35,7 @@ const AnimeList = ({ api }) => {
               className="icon absolute top-10 opacity-0 visible"
               size={100}
             />
-              <div className="child absolute bottom-0 flex justify-center items-center bg-color-dark bg-opacity-80 h-14 w-full">
+              <div className="childAnime absolute bottom-0 flex justify-center items-center bg-color-dark bg-opacity-80 h-14 w-full">
                 <h3 className="titleAnime max-h-12 overflow-hidden absolute top-0 md:text-xl text-md p-4 text-center">
                   {anime.title}
                 </h3>

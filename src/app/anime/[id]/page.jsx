@@ -124,45 +124,45 @@ const Page = async ({ params: { id } }) => {
             className="imageId rounded object-contain"
           />
 
-          <div className="anime-info">
-            <div className="info-item">
+          <div className="animeInfo">
+            <div className="infoItem">
               <span className="label">Title</span>
               <span className="value">:{anime.data.title_english}</span>
             </div>
 
-            <div className="info-item">
+            <div className="infoItem">
               <span className="label">Japanese</span>
               <span className="value">:{anime.data.title_japanese}</span>
             </div>
-            <div className="info-item">
+            <div className="infoItem">
               <span className="label">Type</span>
               <span className="value">:{anime.data.type}</span>
             </div>
-            <div className="info-item">
+            <div className="infoItem">
               <span className="label">Source</span>
               <span className="value">:{anime.data.source}</span>
             </div>
-            <div className="info-item">
+            <div className="infoItem">
               <span className="label">Producers</span>
               <span className="value">:{producersString}</span>
             </div>
-            <div className="info-item">
+            <div className="infoItem">
               <span className="label">Status</span>
               <span className="value">:{anime.data.status}</span>
             </div>
-            <div className="info-item">
+            <div className="infoItem">
               <span className="label">Aired</span>
               <span className="value">:{anime.data.aired.string}</span>
             </div>
-            <div className="info-item">
+            <div className="infoItem">
               <span className="label">Season</span>
               <span className="value">:{anime.data.season}</span>
             </div>
-            <div className="info-item">
+            <div className="infoItem">
               <span className="label">Studio</span>
               <span className="value">:{studiosString}</span>
             </div>
-            <div className="info-item">
+            <div className="infoItem">
               <span className="label">Genre</span>
               <span className="value">:{genresString}</span>
             </div>
