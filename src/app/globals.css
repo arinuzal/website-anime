@@ -30,22 +30,22 @@
   
   .info-item {
     display: flex;
-    justify-content: space-between; /* Memisahkan label dan nilai */
+    justify-content: space-between;
     font-size: large;
   }
   
   .label {
     font-weight: bold;
-    min-width: 150px; /* Lebar tetap untuk label */
+    min-width: 150px; 
   }
   
   .value {
-    flex: 1; /* Membiarkan nilai mengambil ruang yang tersisa */
+    flex: 1; 
   }
 
 
 @media (min-width: 640px) {
-    .image-id {
+    .imageId {
         object-fit: contain;
         width: 100%;
         min-height: 300px;
@@ -59,7 +59,7 @@
 }
 
 @media (min-width: 1024px) {
-    .image-id {
+    .imageId {
         object-fit: cover;
         width: 18%;
         min-height: 300px;
@@ -119,14 +119,14 @@ img {
     }
 }
 
-.picture-comment {
+.imageComment {
     width: 30%;
     min-height: 60px;
     max-height: 80px;
     border-radius: 50%;
 }
 
-.picture {
+.imageNavbar {
     width: 100%;
     min-height: 50px;
     max-height: 70px;
@@ -134,7 +134,7 @@ img {
     cursor: pointer;
 }
 
-.picture:hover {
+.imageNavbar:hover {
     scale: 90%;
 }
 

@@ -11,22 +11,23 @@ import SeasonalAnime from "./SeasonalAnime";
 import OnGoingAnime from "./OnGoingAnime";
 
 const Navbar = async () => {
-  const dataUser = await authUserSession();
-
+  const session = await authUserSession();
+  const user = session?.user;
+  
   return (
     <div>
       <header className="bg-color-dark flex justify-center items-center p-3 h-28">
-        {dataUser ? (
+        {user && (
           <Link href="/users/dashboard" className="absolute left-8 top-6">
             <Image
-              className="picture"
-              src={dataUser.user.image}
+              className="imageNavbar"
+              src={user?.image}
               alt="..."
               width={350}
               height={350}
             />
           </Link>
-        ) : null}
+        )}
 
         <Link
           href="/"

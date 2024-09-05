@@ -9,7 +9,8 @@ import CommentBox from "@/components/AnimeList/CommentBox";
 
 const Page = async ({ params: { id } }) => {
   const anime = await getAnimeResponse(`anime/${id}`);
-  const user = await authUserSession();
+  const session = await authUserSession();
+  const user = session?.user;
   const bookmark = await prisma.bookmark.findFirst({
     where: { user_email: user?.email, anime_mal_id: id },
   });
@@ -22,7 +23,6 @@ const Page = async ({ params: { id } }) => {
   const genresString = anime.data.genres
     .map((genresAnime) => genresAnime.name)
     .join(", ");
-  console.log(anime);
 
   return (
     <div>
@@ -121,7 +121,7 @@ const Page = async ({ params: { id } }) => {
             alt={anime.data.images.jpg.image_url}
             width={350}
             height={350}
-            className="image-id rounded object-contain"
+            className="imageId rounded object-contain"
           />
 
           <div className="anime-info">
@@ -187,10 +187,10 @@ const Page = async ({ params: { id } }) => {
         {user && <CommentBox anime_mal_id={id} />}
         {user && (
           <CommentInput
-            username={user.user?.name}
+            username={user?.name}
             anime_title={anime.data.title}
             anime_mal_id={id}
-            user_email={user.user?.email}
+            user_email={user?.email}
           />
         )}
       </div>
