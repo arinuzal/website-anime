@@ -21,7 +21,7 @@ const Page = async () => {
         <AnimeList api={anime} />
       </section>
 
-      <section className="pt-10">
+      <section>
         <Header title="Recommendations" />
         <AnimeList api={recommendationsAnime} />
       </section>
