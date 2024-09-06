@@ -1,11 +1,7 @@
 const Pagination = ({ page, lastPage, setPage }) => {
-  const handlePrevPage = () => {
-    setPage((prevState) => prevState - 1);
-    scrollTop();
-  };
-
-  const handleNextPage = () => {
-    setPage((prevState) => prevState + 1);
+  
+  const handlePageChange = (newPage) => {
+    setPage(newPage);
     scrollTop();
   };
 
@@ -16,120 +12,49 @@ const Pagination = ({ page, lastPage, setPage }) => {
     });
   };
 
-  const linkNumberDefault = () => {
-    setPage((numberState) => numberState - numberState + 1);
-    scrollTop();
-  };
-
-  const linkNumberPrev1 = () => {
-    setPage((numberState) => numberState - 1);
-    scrollTop();
-  };
-
-  const linkNumberPrev2 = () => {
-    setPage((numberState) => numberState - 2);
-    scrollTop();
-  };
-
-
-  const linkNumberNext1 = () => {
-    setPage((numberState) => numberState + 1);
-    scrollTop();
-  };
-
-  const linkNumberNext2 = () => {
-    setPage((numberState) => numberState + 2);
-    scrollTop();
-  };
-
-  const linkNumberLastPage = () => {
-    setPage((numberState) => numberState - numberState + lastPage)
-    scrollTop();
-  };
+  const generateButton = (pageNumber, onClickHandler) => (
+    <button
+      className="hover:text-color-accent transition-all"
+      onClick={onClickHandler}
+    >
+      {pageNumber}
+    </button>
+  );
 
   return (
     <div className="flex justify-center items-center pt-12 px-2 gap-3 text-color-primary text-2xl">
-
       <p>Pages</p>
- 
-      { page <= 1 ? null : (
-        <button
-          className="hover:text-color-accent transition-all"
-          onClick={ handlePrevPage }
-        >
-          Prev
-        </button>
-      )}
 
-      { page <= 1 ? null : (
-        <button
-          className="hover:text-color-accent transition-all"
-          onClick={ linkNumberDefault }
-        >
-          { page - page + 1 }
-        </button>
-      )}
+      {/* Tombol Prev */}
+      {page > 1 && generateButton('Prev', () => handlePageChange(page - 1))}
 
-      { page <= 4 ? null : <p>...</p> }
+      {/* Tombol Halaman Pertama */}
+      {page > 1 && generateButton(1, () => handlePageChange(1))}
 
-      { page <= 3 ? null : (
-        <button
-          className="hover:text-color-accent transition-all"
-          onClick={ linkNumberPrev2 }
-        >
-          { page - 2 }
-        </button>
-      )}
+      {/* Elipsis Jika Jauh dari Halaman Awal */}
+      {page > 4 && <p>...</p>}
 
-      { page <= 2 ? null : (
-        <button
-          className="hover:text-color-accent transition-all"
-          onClick={ linkNumberPrev1 }
-        >
-          { page - 1 }
-        </button>
-      )}
+      {/* Tombol Halaman Sebelumnya */}
+      {page > 3 && generateButton(page - 2, () => handlePageChange(page - 2))}
+      {page > 2 && generateButton(page - 1, () => handlePageChange(page - 1))}
 
-      <p className="text-color-accent font-bold">{ page }</p>
+      {/* Halaman Saat Ini */}
+      <p className="text-color-accent font-bold">{page}</p>
 
-      { page >= lastPage - 1 ? null : (
-      <button
-        className="hover:text-color-accent transition-all"
-        onClick={ linkNumberNext1 }
-      >
-        { page + 1 }
-      </button>
-      )}
+      {/* Tombol Halaman Selanjutnya */}
+      {page < lastPage - 1 && generateButton(page + 1, () => handlePageChange(page + 1))}
+      {page < lastPage - 2 && generateButton(page + 2, () => handlePageChange(page + 2))}
 
-      { page >= lastPage - 2 ? null : (
-      <button
-        className="hover:text-color-accent transition-all"
-        onClick={ linkNumberNext2 }
-      >
-        { page + 2 }
-      </button>
-      )}
-      
-      { page >= lastPage - 3 ? null : (<p>...</p>) }
+      {/* Elipsis Jika Jauh dari Halaman Terakhir */}
+      {page < lastPage - 3 && <p>...</p>}
 
-      { page >= lastPage ? null : (
-      <button
-        className="hover:text-color-accent transition-all"
-        onClick={ linkNumberLastPage }
-      >
-        { lastPage }
-      </button>
-      )}
+      {/* Tombol Halaman Terakhir */}
+      {page < lastPage && generateButton(lastPage, () => handlePageChange(lastPage))}
 
-      { page >= lastPage ? null : (
-        <button
-          className="hover:text-color-accent transition-all"
-          onClick={ handleNextPage }
-        >
-          Next
-        </button>
-      )}
+      {/* Tombol Next */}
+      {page < lastPage && generateButton('Next', () => handlePageChange(page + 1))}
     </div>
   );
 };
+
 export default Pagination;
