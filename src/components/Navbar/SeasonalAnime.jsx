@@ -3,7 +3,7 @@ import Link from "next/link";
 const SeasonalAnime = () => {
   return (
     <div className="font-bold text-lg text-color-primary bg-color-dark px-6 py-3 hover:bg-color-accent transition-all">
-      <Link href="/navbar/seasonalAnime">SEASONAL ANIME</Link>
+      <Link href="/navbar/seasonal-anime">SEASONAL ANIME</Link>
     </div>
   );
 };

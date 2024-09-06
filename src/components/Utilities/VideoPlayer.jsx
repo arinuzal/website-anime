@@ -7,8 +7,6 @@ const VideoPlayer = ({ youtubeId }) => {
   const option = {
     width: "170",
     height: "100",
-    // width: "250",
-    // height: "200",
   };
 
   const [isOpen, setIsOpen] = useState(true);

@@ -1,10 +1,10 @@
 import Link from "next/link";
 
-const Back = () => {
+const Home = () => {
   return ( 
     <div className="font-bold text-lg text-color-primary bg-color-dark px-6 py-3 hover:bg-color-accent transition-all">
       <Link href="/">HOME</Link>
     </div>
   );
 };
-export default Back;
+export default Home;

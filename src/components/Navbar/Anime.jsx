@@ -1,10 +1,10 @@
 import Link from "next/link";
 
-const ListAnime= () => {
+const Anime= () => {
   return (
     <div className="font-bold text-lg text-color-primary bg-color-dark px-6 py-3 hover:bg-color-accent transition-all">
-      <Link href="/animeList">ANIME LIST</Link>
+      <Link href="/anime-list">ANIME LIST</Link>
     </div>
   );
 };
-export default ListAnime;
+export default Anime;
