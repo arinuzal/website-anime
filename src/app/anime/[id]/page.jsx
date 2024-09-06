@@ -6,6 +6,7 @@ import { authUserSession } from "@/libs/auth-libs";
 import prisma from "@/libs/prisma";
 import CommentInput from "@/components/AnimeList/CommentInput";
 import CommentBox from "@/components/AnimeList/CommentBox";
+import InfoAnime from "@/components/AnimeList/InfoAnime";
 
 const Page = async ({ params: { id } }) => {
   const anime = await getAnimeResponse(`anime/${id}`);
@@ -14,15 +15,6 @@ const Page = async ({ params: { id } }) => {
   const bookmark = await prisma.bookmark.findFirst({
     where: { user_email: user?.email, anime_mal_id: id },
   });
-  const producersString = anime.data.producers
-    .map((producersAnime) => producersAnime.name)
-    .join(", ");
-  const studiosString = anime.data.studios
-    .map((studiosAnime) => studiosAnime.name)
-    .join(", ");
-  const genresString = anime.data.genres
-    .map((genresAnime) => genresAnime.name)
-    .join(", ");
 
   return (
     <div>
@@ -123,50 +115,7 @@ const Page = async ({ params: { id } }) => {
             height={350}
             className="imageId rounded object-contain"
           />
-
-          <div className="animeInfo">
-            <div className="infoItem">
-              <span className="label">Title</span>
-              <span className="value">:{anime.data.title_english}</span>
-            </div>
-
-            <div className="infoItem">
-              <span className="label">Japanese</span>
-              <span className="value">:{anime.data.title_japanese}</span>
-            </div>
-            <div className="infoItem">
-              <span className="label">Type</span>
-              <span className="value">:{anime.data.type}</span>
-            </div>
-            <div className="infoItem">
-              <span className="label">Source</span>
-              <span className="value">:{anime.data.source}</span>
-            </div>
-            <div className="infoItem">
-              <span className="label">Producers</span>
-              <span className="value">:{producersString}</span>
-            </div>
-            <div className="infoItem">
-              <span className="label">Status</span>
-              <span className="value">:{anime.data.status}</span>
-            </div>
-            <div className="infoItem">
-              <span className="label">Aired</span>
-              <span className="value">:{anime.data.aired.string}</span>
-            </div>
-            <div className="infoItem">
-              <span className="label">Season</span>
-              <span className="value">:{anime.data.season}</span>
-            </div>
-            <div className="infoItem">
-              <span className="label">Studio</span>
-              <span className="value">:{studiosString}</span>
-            </div>
-            <div className="infoItem">
-              <span className="label">Genre</span>
-              <span className="value">:{genresString}</span>
-            </div>
-          </div>
+          <InfoAnime dataAnime={anime.data} />
         </div>
 
         <p className="pt-4 px-4 text-color-primary text-justify text-xl">
