@@ -40,7 +40,7 @@ const Footer = () => {
         </a>
       </div>
 
-      <nav className="flex-col bg-color-tersier h-48 gap-4">
+      <nav className="flex-col bg-color-tersier md:h-48 h-72 gap-4">
         <ul className="md:flex-row flex-col flex justify-around items-center mt-12 h-full w-full">
           <li className="">
             <a href="/" className="text-xl font-bold">
