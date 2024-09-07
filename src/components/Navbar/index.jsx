@@ -38,7 +38,7 @@ const Navbar = async () => {
         <UserActionButton />
       </header>
 
-      <nav className="relative pl-4 mb-4 bg-color-dark flex items-center md:flex-row flex-col">
+      <nav className="relative pl-4 mb-4 bg-color-dark flex items-center xl:flex-row flex-col">
         <Home />
         <Anime />
         <UpComingAnime />
