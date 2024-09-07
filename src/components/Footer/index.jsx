@@ -8,7 +8,7 @@ import {
 
 const Footer = () => {
   return (
-    <footer className="w-full text-color-primary h-60 mt-16">
+    <footer className="w-full text-color-primary h-60 mt-16 flex-wrap">
       <div className="bg-color-accent h-1 mt-10"></div>
       <div className="flex justify-center items-center mt-8">
         <p className="text-xl">Follow Us :</p>
@@ -39,8 +39,9 @@ const Footer = () => {
         <InstagramLogo size={32} />
         </a>
       </div>
-      <nav className="bg-color-tersier h-48 gap-4">
-        <ul className="flex justify-around items-center mt-12 h-full w-full">
+
+      <nav className="flex-col bg-color-tersier h-48 gap-4">
+        <ul className="md:flex-row flex-col flex justify-around items-center mt-12 h-full w-full">
           <li className="">
             <a href="/" className="text-xl font-bold">
               About
