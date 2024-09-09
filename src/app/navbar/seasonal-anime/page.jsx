@@ -8,7 +8,7 @@ const Page = async () => {
   return (
     <>
       <Header title="Seasonal Anime" />
-      <div className="flex flex-col grid grid-cols-4 gap-4 px-10 py-4">
+      <div className="flex flex-col grid xl:grid-cols-4 md:grid-cols-3 grid-cols-2 gap-4 px-10 py-4">
         {anime.data.map((dataAnime, index) => {
           return (
             <div key={index} className="bg-color-tersier">
