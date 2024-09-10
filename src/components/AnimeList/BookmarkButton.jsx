@@ -9,7 +9,7 @@ const BookmarkButton = ({
   user_email,
   createBookmark
 }) => {  
-
+  
   const [isBookmarked, setIsBookmarked] = useState(createBookmark); // Tambahkan state untuk createBookmark
   const [isLoading, setIsLoading] = useState(false); // Tambahkan state untuk status loading
 
@@ -21,7 +21,7 @@ const BookmarkButton = ({
      try {    
       const data = { anime_image, anime_title, anime_mal_id, user_email };
       const method = isBookmarked ? "DELETE" : "POST";
-      
+
       const response = await fetch("/api/v1/bookmark", {
         method: method,
         headers: {

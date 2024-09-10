@@ -29,7 +29,7 @@ const Page = async ({ params: { id } }) => {
             anime_image={anime.data.images.webp.image_url}
             anime_title={anime.data.title}
             anime_mal_id={id}
-            user_email={user.user?.email}
+            user_email={user.email}
             createBookmark={bookmark}
           />
         )}
