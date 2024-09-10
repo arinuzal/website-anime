@@ -83,17 +83,6 @@
     -o-transition: .3s ease all;
 }
 
-.imageBookmark {
-  width: 100%;
-  min-height: 200px;
-  max-height: 250px;
-  transition: .3s ease all;
-  -webkit-transition: .3s ease all;
-  -moz-transition: .3s ease all;
-  -ms-transition: .3s ease all;
-  -o-transition: .3s ease all;
-}
-
 .parentAnime {
     clip-path: polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
   
