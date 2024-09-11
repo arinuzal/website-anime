@@ -11,7 +11,8 @@ const AnimeList = ({ api }) => {
         return (
           <Link
             href={`/anime/${anime.mal_id}`}
-            className="parentAnime hover:opacity-1 w-full h-full group-hover:[&:not(:hover)]:opacity-30 transition-all relative flex justify-center items-center cursor-pointer text-color-primary"
+            className="parentAnime hover:opacity-1 hover:scale-105 w-full h-full group-hover:[&:not(:hover)]:opacity-30 transition-all 
+            relative flex justify-center items-center cursor-pointer text-color-primary"
             key={index}
           >
             <Image
@@ -23,12 +24,12 @@ const AnimeList = ({ api }) => {
             />
             {anime.episodes ? (
               <div className="mt-4 absolute top-0 left-4 bg-color-dark w-28 bg-opacity-50">
-                <h1 className="">🖥️Episode {anime.episodes}</h1>
+                <h1>🖥️Episode {anime.episodes}</h1>
               </div>
             ) : null}
             {anime.score ? (
               <div className="mt-4 absolute right-0 top-0 bg-color-accent w-14">
-                <h1 className="">⭐{anime.score}</h1>
+                <h1>⭐{anime.score}</h1>
               </div>
             ) : null}
             <PlayCircle
