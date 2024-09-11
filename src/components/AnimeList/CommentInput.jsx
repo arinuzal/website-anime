@@ -7,7 +7,7 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
   const [isCreated, setIsCreated] = useState(false);
   const [comment, setComment] = useState("");
   const router = useRouter();
-  
+
   const handleInput = (event) => {
     setComment(event.target.value);
   };
@@ -29,10 +29,10 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
     const Postcomment = await response.json();
 
     if (Postcomment.isCreated) {
-      setTimeout(function() {
+      setTimeout(function () {
         setIsCreated(false);
         router.refresh();
-      }, 3000)
+      }, 3000);
 
       setComment("");
     }
@@ -40,8 +40,52 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
   };
 
   return (
-    <div className=" gap-4 flex flex-col">
-      {isCreated && <p className="text-color-primary">Post success, wait a minute...</p>}
+    <div className="gap-4 flex flex-col">
+      <div className="flex justify-center items-center flex-col pt-10">
+        <h1 className="text-2xl text-color-primary font-bold">
+          What do you think?
+        </h1>
+        <h2 className="text-lg text-color-primary">0 Respons</h2>
+        <div className="flex text-5xl gap-8 pt-6 text-color-primary cursor-pointer">
+          <div className="hover:text-color-accent hover:scale-105 transition-all">
+            <h1 className="">👍</h1>
+            <h1 className="text-2xl font-bold text-center">0</h1>
+            <h1 className="text-lg text-center">Upvote</h1>
+          </div>
+          <div className="hover:text-color-accent hover:scale-105 transition-all">
+            <h1 className="">👌</h1>
+            <h1 className="text-2xl font-bold text-center">0</h1>
+            <h1 className="text-lg text-center">Okee</h1>
+          </div>
+          <div className="hover:text-color-accent hover:scale-105 transition-all">
+            <h1 className="">😁</h1>
+            <h1 className="text-2xl font-bold text-center">0</h1>
+            <h1 className="text-lg text-center">Funny</h1>
+          </div>
+          <div className="hover:text-color-accent hover:scale-105 transition-all">
+            <h1 className="">😘</h1>
+            <h1 className="text-2xl font-bold text-center">0</h1>
+            <h1 className="text-lg text-center">Love</h1>
+          </div>
+          <div className="hover:text-color-accent hover:scale-105 transition-all">
+            <h1 className="">😤</h1>
+            <h1 className="text-2xl font-bold text-center">0</h1>
+            <h1 className="text-lg text-center">Angry</h1>
+          </div>
+          <div className="hover:text-color-accent hover:scale-105 transition-all">
+            <h1 className="">🥺</h1>
+            <h1 className="text-2xl font-bold text-center">0</h1>
+            <h1 className="text-lg text-center">Sad</h1>
+          </div>
+        </div>
+      </div>
+      <p className="text-2xl text-color-primary font-bold mt-4">Comment :</p>
+      <div className="w-full h-1 bg-color-accent"></div>
+      {isCreated && (
+        <p className="text-xl text-color-primary">
+          Post success, wait a minute...
+        </p>
+      )}
       <textarea
         onChange={handleInput}
         className="h-32 w-full bg-color-secondary rounded text-color-primary text-xl px-2"

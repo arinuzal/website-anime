@@ -119,9 +119,9 @@
 }
 
 .imageComment {
-    width: 30%;
-    min-height: 60px;
-    max-height: 80px;
+    width: 80px;
+    min-height: 70px;
+    max-height: 70px;
     border-radius: 50%;
 }
 

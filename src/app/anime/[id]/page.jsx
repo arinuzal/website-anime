@@ -122,9 +122,7 @@ const Page = async ({ params: { id } }) => {
           {anime.data.synopsis}
         </p>
       </div>
-      <p className="text-2xl text-color-primary font-bold mt-4 ml-4">
-        Comment :
-      </p>
+      
       {!user && (
         <div className="btn-default rounded w-3/12 mt-4 ml-4">
           <p className="text-xl text-color-primary  text-center">
