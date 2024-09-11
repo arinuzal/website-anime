@@ -7,7 +7,7 @@ const CommentBox = async ({ anime_mal_id }) => {
   const user = session?.user;
 
   return (
-    <div className="grid md:grid-cols-4 grid-cols-2 gap-4">
+    <div className="grid md:grid-cols-4 grid-cols-2 gap-4 pt-6">
       {dataUser.map((data) => {
         return (
           <div

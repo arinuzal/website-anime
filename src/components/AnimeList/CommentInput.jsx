@@ -40,7 +40,7 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
   };
 
   return (
-    <div className="mt-6 gap-4 flex flex-col">
+    <div className=" gap-4 flex flex-col">
       {isCreated && <p className="text-color-primary">Post success, wait a minute...</p>}
       <textarea
         onChange={handleInput}
