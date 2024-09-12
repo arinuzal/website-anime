@@ -1,5 +1,6 @@
 import { authUserSession } from "@/libs/auth-libs";
 import prisma from "@/libs/prisma";
+import Comment from "../Utilities/Comment";
 
 const CommentBox = async ({ anime_mal_id }) => {
   const dataUser = await prisma.comment.findMany({ where: { anime_mal_id } });
@@ -21,6 +22,7 @@ const CommentBox = async ({ anime_mal_id }) => {
                   <p className="text-md text-color-primary ml-2 mt-2">
                     {data.comment}
                   </p>
+                  <Comment />
                 </div>
               </div>
             </div>
