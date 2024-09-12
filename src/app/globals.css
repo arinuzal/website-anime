@@ -119,10 +119,9 @@
 }
 
 .imageComment {
-    width: 80px;
+    width: 70px;
     min-height: 70px;
     max-height: 70px;
-    border-radius: 50%;
 }
 
 .imageNavbar {

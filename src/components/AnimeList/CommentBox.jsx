@@ -1,6 +1,6 @@
 import { authUserSession } from "@/libs/auth-libs";
 import prisma from "@/libs/prisma";
-import Comment from "../Utilities/Comment";
+import CommentResponse from "./CommentResponse";
 
 const CommentBox = async ({ anime_mal_id }) => {
   const dataUser = await prisma.comment.findMany({ where: { anime_mal_id } });
@@ -14,7 +14,7 @@ const CommentBox = async ({ anime_mal_id }) => {
           return (
             <div key={data.id} className="p-4 border-2 border-color-accent rounded">
               <div className="flex items-center gap-2">
-                <img className="imageComment" src={user?.image}></img>
+                <img className="imageComment rounded mb-6" src={user?.image}></img>
                 <div className="">
                   <p className="text-lg text-color-primary font-bold ml-2">
                     {data.username}
@@ -22,7 +22,7 @@ const CommentBox = async ({ anime_mal_id }) => {
                   <p className="text-md text-color-primary ml-2 mt-2">
                     {data.comment}
                   </p>
-                  <Comment />
+                  <CommentResponse />
                 </div>
               </div>
             </div>

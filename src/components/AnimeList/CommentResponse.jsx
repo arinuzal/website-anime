@@ -2,7 +2,7 @@
 
 import { DotsThreeCircle, ThumbsDown, ThumbsUp } from "@phosphor-icons/react";
 
-const Comment = () => {
+const CommentResponse = () => {
   return (
     <div className="text-color-primary flex items-center gap-3 pt-2">
       <button className="flex gap-2 hover:text-color-accent transition-all">
@@ -22,4 +22,4 @@ const Comment = () => {
     </div>
   );
 };
-export default Comment;
+export default CommentResponse;
