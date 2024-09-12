@@ -80,6 +80,7 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
         </div>
       </div>
       <p className="text-2xl text-color-primary font-bold mt-4">Comment :</p>
+      {}
       <div className="w-full h-1 bg-color-accent"></div>
       {isCreated && (
         <p className="text-xl text-color-primary">
