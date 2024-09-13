@@ -10,7 +10,7 @@ const Page = async () => {
   });
 
   return (
-    <section className="mt-4 px-4">
+    <section className="m-10">
       <Header title="Comment" />
       <div className="grid grid-cols-1 gap-4 py-2">
         {comments.map((comment) => {

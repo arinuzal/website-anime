@@ -11,7 +11,7 @@ const Page = async ({ id }) => {
   });
 
   return (
-    <section className="mt-8 px-10">
+    <section className="m-10">
       <Header title="Bookmark" />
       <div className="grid xl:grid-cols-5 lg:grid-cols-4 md:grid-cols-3 grid-cols-2 gap-8">
         {bookmark.map((book, index) => {
