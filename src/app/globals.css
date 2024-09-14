@@ -26,11 +26,11 @@
 .animeInfo {
     display: flex;
     flex-direction: column;
+    width: 5300px;
   }
   
   .infoItem {
     display: flex;
-    justify-content: space-between;
     font-size: large;
   }
   
@@ -42,35 +42,6 @@
   .value {
     flex: 1; 
   }
-
-
-@media (min-width: 400px) {
-    .imageId {
-        object-fit: contain;
-        width: 100%;
-        min-height: 300px;
-        max-height: 200px;
-        transition: .3s ease all;
-        -webkit-transition: .3s ease all;
-        -moz-transition: .3s ease all;
-        -ms-transition: .3s ease all;
-        -o-transition: .3s ease all;
-    }
-}
-
-@media (min-width: 1200px) {
-    .imageId {
-        object-fit: cover;
-        width: 18%;
-        min-height: 300px;
-        max-height: 200px;
-        transition: .3s ease all;
-        -webkit-transition: .3s ease all;
-        -moz-transition: .3s ease all;
-        -ms-transition: .3s ease all;
-        -o-transition: .3s ease all;
-    }
-}
 
 .imageAnime {
     width: 100%;

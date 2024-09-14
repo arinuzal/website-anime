@@ -107,22 +107,22 @@ const Page = async ({ params: { id } }) => {
         </div>
       </div>
       <div className="w-full">
-        <div className="pt-4 px-4 flex md:flex-nowrap flex-wrap gap-3 text-color-primary">
-          <Image
-            src={anime.data.images.webp.image_url}
-            alt={anime.data.images.jpg.image_url}
-            width={350}
-            height={350}
-            className="imageId rounded object-contain"
-          />
-          <InfoAnime dataAnime={anime.data} />
-        </div>
+          <div className="pt-6 px-4 flex md:flex-nowrap flex-wrap gap-3 text-color-primary">
+            <Image
+              src={anime.data.images.webp.image_url}
+              alt={anime.data.images.jpg.image_url}
+              width={350}
+              height={350}
+              className="rounded object-contain w-full h-72"
+            />
+            <InfoAnime dataAnime={anime.data} />
+          </div>
 
         <p className="pt-4 px-4 text-color-primary text-justify text-xl">
           {anime.data.synopsis}
         </p>
       </div>
-      
+
       {!user && (
         <div className="btn-default rounded w-3/12 mt-4 ml-4">
           <p className="text-xl text-color-primary  text-center">
