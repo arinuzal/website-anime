@@ -9,6 +9,11 @@
     box-sizing: border-box;
 }
 
+.page {
+  background-color: blue;
+}
+
+
 .btn-clicked {
     background-color: #27AE60; 
     color: white;

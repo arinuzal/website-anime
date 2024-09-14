@@ -17,7 +17,7 @@ const VideoPlayer = ({ youtubeId }) => {
 
   const Player = () => {
     return (
-      <div className="ml-7  lg:relative fixed bottom-2 right-2">
+      <div className="ml-7 lg:relative fixed bottom-2 right-2">
         <button
           onClick={handleVideoPlayer}
           className="text-color-primary float-right bg-color-secondary rounded hover:bg-color-accent transition-all px-2 mb-1"
@@ -38,7 +38,7 @@ const VideoPlayer = ({ youtubeId }) => {
     return (
       <button
         onClick={handleVideoPlayer}
-        className="fixed bottom-5 right-5 w-32 bg-color-secondary text-color-dark font-bold rounded hover:bg-color-accent transition-all shadow-xl text-lg"
+        className="fixed bottom-5 right-5 w-32 bg-color-secondary text-color-primary font-bold rounded hover:bg-color-accent transition-all shadow-xl text-lg"
       >
         Watch trailer
       </button>
