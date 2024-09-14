@@ -16,9 +16,9 @@ const Navbar = async () => {
   
   return (
     <div>
-      <header className="bg-color-dark flex justify-center items-center lg:h-28 h-44">
+      <header className="flex-wrap bg-color-dark flex justify-center items-center lg:h-28 h-44">
         {user && (
-          <Link href="/users/dashboard" className="absolute left-8">
+          <Link href="/users/dashboard" className="absolute left-8 lg:pt-0 pt-20">
             <Image
               className="imageNavbar"
               src={user?.image}
@@ -31,7 +31,7 @@ const Navbar = async () => {
 
         <Link
           href="/"
-          className="absolute lg:top-auto top-4 rounded text-color-accent font-bold text-2xl"
+          className="absolute lg:top-auto top-9 text-center rounded text-color-accent font-bold text-2xl"
         >
           RAM<span className="text-color-primary">ANIMELIST</span>
         </Link>
