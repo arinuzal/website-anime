@@ -2,7 +2,7 @@ import { authUserSession } from "@/libs/auth-libs";
 import Image from "next/image";
 import Link from "next/link";
 
-const Profile = async () => {
+const UserProfile = async () => {
   const session = await authUserSession();
   const user = session?.user;
   
@@ -22,4 +22,4 @@ const Profile = async () => {
     </>
   );
 };
-export default Profile;
+export default UserProfile;

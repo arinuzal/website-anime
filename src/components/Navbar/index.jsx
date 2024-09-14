@@ -18,6 +18,7 @@ const Navbar = () => {
   return (
     <div>
       <header className="flex-wrap bg-color-dark flex justify-center items-center lg:h-28 h-44">
+      
         <Link
           href="/"
           className="absolute lg:top-auto top-9 text-center rounded text-color-accent font-bold text-2xl"
