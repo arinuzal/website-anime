@@ -15,7 +15,7 @@ const Page = async () => {
       <section>
         <Header
           title="Top Anime"
-          linkHref="/animeList"
+          linkHref="/anime-list"
           linkTitle="View more"
         />
         <AnimeList api={anime} />

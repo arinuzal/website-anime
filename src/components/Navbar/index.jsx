@@ -4,6 +4,7 @@ import Link from "next/link";
 import InputSearch from "./InputSearch";
 import UserActionButton from "./UserActionButton";
 import { useRouter } from "next/navigation";
+import UserProfile from "./UserProfile";
 
 const Navbar = () => {
 
@@ -18,7 +19,7 @@ const Navbar = () => {
   return (
     <div>
       <header className="flex-wrap bg-color-dark flex justify-center items-center lg:h-28 h-44">
-      
+      <UserProfile />
         <Link
           href="/"
           className="absolute lg:top-auto top-9 text-center rounded text-color-accent font-bold text-2xl"
@@ -45,24 +46,24 @@ const Navbar = () => {
         </div>
         <div
           className={`page px-6 py-3 hover:bg-color-accent transition-all ${getClassName(
-            "/navbar/upcoming-anime"
+            "/upcoming-anime"
           )}`}
         >
-          <Link href="/navbar/upcoming-anime">UP-COMING ANIME</Link>
+          <Link href="/upcoming-anime">UP-COMING ANIME</Link>
         </div>
         <div
           className={`page px-6 py-3 hover:bg-color-accent transition-all ${getClassName(
-            "/navbar/on-going-anime"
+            "/on-going-anime"
           )}`}
         >
-          <Link href="/navbar/on-going-anime">ON-GOING ANIME</Link>
+          <Link href="/on-going-anime">ON-GOING ANIME</Link>
         </div>
         <div
           className={`page px-6 py-3 hover:bg-color-accent transition-all ${getClassName(
-            "/navbar/seasonal-anime"
+            "/seasonal-anime"
           )}`}
         >
-          <Link href="/navbar/seasonal-anime">SEASONAL ANIME</Link>
+          <Link href="/seasonal-anime">SEASONAL ANIME</Link>
         </div>
         <div
           className={`page px-6 py-3 hover:bg-color-accent transition-all ${getClassName(
