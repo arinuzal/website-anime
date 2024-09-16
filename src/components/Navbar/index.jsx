@@ -2,7 +2,7 @@ import Link from "next/link";
 import InputSearch from "./InputSearch";
 import UserActionButton from "./UserActionButton";
 import UserProfile from "./UserProfile";
-import { ChangeBgNavbar } from "./ChangeBgNavbar";
+import NavbarComponents from "./NavbarComponents";
 
 const Navbar = () => {
   return (
@@ -19,7 +19,7 @@ const Navbar = () => {
       </header>
 
       <nav className="text-color-primary relative xl:pl-4 pl-0 mb-4 flex items-center xl:flex-row flex-col font-bold text-lg">
-        <ChangeBgNavbar />
+        <NavbarComponents />
         <InputSearch />
       </nav>
     </div>

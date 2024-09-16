@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export const ChangeBgNavbar = () => { 
+export const NavbarComponents = () => { 
   const pathname = usePathname()
   const isActive = (path) => pathname === path;
   
@@ -56,5 +56,5 @@ export const ChangeBgNavbar = () => {
     </>
   );
 };
-export default ChangeBgNavbar
+export default NavbarComponents
 
