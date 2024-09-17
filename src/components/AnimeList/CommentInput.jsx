@@ -46,7 +46,7 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
           What do you think?
         </h1>
         <h2 className="text-lg text-color-primary">0 Respons</h2>
-        <div className="flex md:text-5xl text-4xl gap-8 pt-6 text-color-primary cursor-pointer">
+        <div className="grid md:grid-cols-6 grid-cols-3 text-5xl gap-8 pt-6 text-color-primary cursor-pointer">
           <div className="hover:text-color-accent hover:scale-105 transition-all">
             <h1 className="">👍</h1>
             <h1 className="text-2xl font-bold text-center">0</h1>
