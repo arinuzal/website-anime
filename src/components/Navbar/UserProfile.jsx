@@ -9,7 +9,7 @@ const UserProfile = async () => {
   return (
     <>
       {user && (
-        <Link href="/users/dashboard" className="absolute left-8 lg:pt-0 pt-20">
+        <Link href="/users/dashboard" className="absolute left-8 lg:top-auto top-5">
           <Image
             className="imageNavbar"
             src={user?.image}
