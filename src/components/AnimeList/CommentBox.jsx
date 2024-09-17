@@ -14,8 +14,8 @@ const CommentBox = async ({ anime_mal_id }) => {
           return (
             <div key={data.id} className="p-4 border-2 border-color-accent rounded">
               <div className="flex items-center gap-2">
-                <img className="imageComment rounded mb-6" src={user?.image}></img>
-                <div className="">
+                <img className="imageComment rounded" src={user?.image}></img>
+                <div className="break-words w-64">
                   <p className="text-lg text-color-primary font-bold ml-2">
                     {data.username}
                   </p>
