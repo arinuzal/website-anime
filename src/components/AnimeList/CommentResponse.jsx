@@ -10,8 +10,16 @@ const CommentResponse = () => {
     setShowOptions((prev) => !prev);
   };
 
+  const handleDeleteComment = () => {
+    setShowOptions(false)
+  }
+
+  const handleCancelComment = () => {
+    setShowOptions(false)
+  }
+
   return (
-    <div className="text-color-primary flex items-center gap-3 pt-2">
+    <div className="relative text-color-primary flex items-center gap-3 pt-6">
       <button className="flex gap-2 hover:text-color-accent transition-all">
         <ThumbsUp size={26} />
         <h1 className="text-lg font-bold">0</h1>
@@ -31,9 +39,9 @@ const CommentResponse = () => {
       </button>
 
       {showOptions && (
-        <div className="text-color-primary text-lg">
-          <button className="w-48 hover:bg-color-accent transition-all">Delete Comment</button>
-          <button className="w-48 hover:bg-color-accent transition-all">Cancel</button>
+        <div className="absolute left-52 rounded bg-color-secondary text-color-primary text-md">
+          <button onClick={handleDeleteComment} className="w-48 hover:bg-color-accent transition-all">Delete Comment</button>
+          <button onClick={handleCancelComment} className="w-48 hover:bg-color-accent transition-all">Cancel</button>
         </div>
       )}
     </div>
