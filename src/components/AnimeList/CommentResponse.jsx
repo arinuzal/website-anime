@@ -1,8 +1,15 @@
 "use client";
 
 import { DotsThreeCircle, ThumbsDown, ThumbsUp } from "@phosphor-icons/react";
+import { useState } from "react";
 
 const CommentResponse = () => {
+  const [showOptions, setShowOptions] = useState(false);
+
+  const handleCommentResponse = () => {
+    setShowOptions((prev) => !prev);
+  };
+
   return (
     <div className="text-color-primary flex items-center gap-3 pt-2">
       <button className="flex gap-2 hover:text-color-accent transition-all">
@@ -16,9 +23,19 @@ const CommentResponse = () => {
       <button className="hover:text-color-accent transition-all font-bold text-lg">
         Balas
       </button>
-      <button className="hover:text-color-accent transition-all">
+      <button
+        onClick={handleCommentResponse}
+        className="hover:text-color-accent transition-all"
+      >
         <DotsThreeCircle size={30} />
       </button>
+
+      {showOptions && (
+        <div className="text-color-primary text-lg">
+          <button className="w-48 hover:bg-color-accent">Delete Comment</button>
+          <button className="w-48 hover:bg-color-accent">Cancel</button>
+        </div>
+      )}
     </div>
   );
 };
