@@ -107,16 +107,16 @@ const Page = async ({ params: { id } }) => {
         </div>
       </div>
       <div className="w-full">
-          <div className="pt-6 px-4 flex md:flex-nowrap flex-wrap gap-3 text-color-primary">
-            <Image
-              src={anime.data.images.webp.image_url}
-              alt={anime.data.images.jpg.image_url}
-              width={350}
-              height={350}
-              className="rounded object-contain w-full h-72"
-            />
-            <InfoAnime dataAnime={anime.data} />
-          </div>
+        <div className="pt-6 px-4 flex md:flex-nowrap flex-wrap gap-3 text-color-primary">
+          <Image
+            src={anime.data.images.webp.image_url}
+            alt={anime.data.images.jpg.image_url}
+            width={350}
+            height={350}
+            className="rounded object-contain w-full h-72"
+          />
+          <InfoAnime dataAnime={anime.data} />
+        </div>
 
         <p className="pt-4 px-4 text-color-primary text-justify text-xl">
           {anime.data.synopsis}
@@ -130,16 +130,18 @@ const Page = async ({ params: { id } }) => {
           </p>
         </div>
       )}
-      <div className="p-4">
-        {user && (
-          <CommentInput
-            username={user?.name}
-            anime_title={anime.data.title}
-            anime_mal_id={id}
-            user_email={user?.email}
-          />
-        )}
-        {user && <CommentBox anime_mal_id={id} />}
+      <div className="flex justify-center items-center">
+        <div className="w-3/4">
+          {user && (
+            <CommentInput
+              username={user?.name}
+              anime_title={anime.data.title}
+              anime_mal_id={id}
+              user_email={user?.email}
+            />
+          )}
+          {user && <CommentBox anime_mal_id={id} />}
+        </div>
       </div>
     </div>
   );

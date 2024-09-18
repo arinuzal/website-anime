@@ -32,8 +32,8 @@ const CommentResponse = () => {
 
       {showOptions && (
         <div className="text-color-primary text-lg">
-          <button className="w-48 hover:bg-color-accent">Delete Comment</button>
-          <button className="w-48 hover:bg-color-accent">Cancel</button>
+          <button className="w-48 hover:bg-color-accent transition-all">Delete Comment</button>
+          <button className="w-48 hover:bg-color-accent transition-all">Cancel</button>
         </div>
       )}
     </div>

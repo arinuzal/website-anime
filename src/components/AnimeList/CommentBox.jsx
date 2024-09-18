@@ -9,7 +9,7 @@ const CommentBox = async ({ anime_mal_id }) => {
 
   return (
     <div className="pt-8">
-      <div className="">
+      <div>
         {dataUser.map((data) => {
           return (
             <div key={data.id} className="p-4 border-2 border-color-accent rounded">
