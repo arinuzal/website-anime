@@ -5,6 +5,11 @@ import { useState } from "react";
 
 const CommentResponse = () => {
   const [showOptions, setShowOptions] = useState(false);
+  const [thumbs, setThumbs] = useState(false)
+
+  const handleThumbs = () => {
+    setThumbs((prev) => prev + 1)
+  }
 
   const handleCommentResponse = () => {
     setShowOptions((prev) => !prev);
@@ -20,13 +25,13 @@ const CommentResponse = () => {
 
   return (
     <div className="relative text-color-primary flex items-center gap-3 pt-6">
-      <button className="flex gap-2 hover:text-color-accent transition-all">
+      <button onClick={handleThumbs} className="flex gap-2 hover:text-color-accent transition-all">
         <ThumbsUp size={26} />
-        <h1 className="text-lg font-bold">0</h1>
+        <h1 className="text-lg font-bold">{thumbs}</h1>
       </button>
-      <button className="flex gap-2 hover:text-color-accent transition-all">
+      <button onClick={handleThumbs} className="flex gap-2 hover:text-color-accent transition-all">
         <ThumbsDown size={26} />
-        <h1 className="text-lg font-bold">0</h1>
+        <h1 className="text-lg font-bold">{thumbs}</h1>
       </button>
       <button className="hover:text-color-accent transition-all font-bold text-lg">
         Balas
