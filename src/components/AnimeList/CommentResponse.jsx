@@ -5,12 +5,17 @@ import { useState } from "react";
 
 const CommentResponse = () => {
   const [showOptions, setShowOptions] = useState(false);
-  const [thumbs, setThumbs] = useState(false)
+  const [thumbsUp, setThumbsUp] = useState(0)
+  const [thumbsDown, setThumbsDown] = useState(0)
 
-  const handleThumbs = () => {
-    setThumbs((prev) => prev + 1)
+  const handleThumbsUp = () => {
+    setThumbsUp((prev) => prev + 1)
   }
 
+  const handleThumbsDown = () => {
+    setThumbsDown((prev) => prev + 1)
+  }
+  
   const handleCommentResponse = () => {
     setShowOptions((prev) => !prev);
   };
@@ -25,13 +30,13 @@ const CommentResponse = () => {
 
   return (
     <div className="relative text-color-primary flex items-center gap-3 pt-6">
-      <button onClick={handleThumbs} className="flex gap-2 hover:text-color-accent transition-all">
+      <button onClick={handleThumbsUp} className="flex gap-2 hover:text-color-accent transition-all">
         <ThumbsUp size={26} />
-        <h1 className="text-lg font-bold">{thumbs}</h1>
+        <h1 className="text-lg font-bold">{thumbsUp}</h1>
       </button>
-      <button onClick={handleThumbs} className="flex gap-2 hover:text-color-accent transition-all">
+      <button onClick={handleThumbsDown} className="flex gap-2 hover:text-color-accent transition-all">
         <ThumbsDown size={26} />
-        <h1 className="text-lg font-bold">{thumbs}</h1>
+        <h1 className="text-lg font-bold">{thumbsDown}</h1>
       </button>
       <button className="hover:text-color-accent transition-all font-bold text-lg">
         Balas
