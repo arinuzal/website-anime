@@ -18,9 +18,12 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
   const handleEmoji = (emoji) => {
     setEmojiCounts((prevCounts) => ({
       ...prevCounts,
-      [emoji]: prevCounts[emoji] + 1,
+      [emoji]: prevCounts[emoji] < 1 ? prevCounts[emoji] + 1
+       : prevCounts[emoji] - 1
     }));
   };
+
+ const totalResponse = Object.values(emojiCounts).reduce((a, b) => a + b, 0)
 
   const router = useRouter();
 
@@ -61,9 +64,9 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
         <h1 className="text-2xl text-color-primary font-bold">
           What do you think?
         </h1>
-        <h2 className="text-lg text-color-primary">0 Respons</h2>
+        <h2 className="text-lg text-color-primary">{totalResponse} Response</h2>
         <div className="grid md:grid-cols-6 grid-cols-3 text-5xl gap-8 pt-6 text-color-primary cursor-pointer">
-          <div
+          <button
             className="hover:text-color-accent hover:scale-105 transition-all"
             onClick={() => handleEmoji("upvote")}
           >
@@ -72,8 +75,8 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
               {emojiCounts.upvote}
             </h1>
             <h1 className="text-lg text-center">Upvote</h1>
-          </div>
-          <div
+          </button>
+          <button
             className="hover:text-color-accent hover:scale-105 transition-all"
             onClick={() => handleEmoji("okee")}
           >
@@ -82,8 +85,8 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
               {emojiCounts.okee}
             </h1>
             <h1 className="text-lg text-center">Okee</h1>
-          </div>
-          <div
+          </button>
+          <button
             className="hover:text-color-accent hover:scale-105 transition-all"
             onClick={() => handleEmoji("funny")}
           >
@@ -92,8 +95,8 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
               {emojiCounts.funny}
             </h1>
             <h1 className="text-lg text-center">Funny</h1>
-          </div>
-          <div
+          </button>
+          <button
             className="hover:text-color-accent hover:scale-105 transition-all"
             onClick={() => handleEmoji("love")}
           >
@@ -102,8 +105,8 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
               {emojiCounts.love}
             </h1>
             <h1 className="text-lg text-center">Love</h1>
-          </div>
-          <div
+          </button>
+          <button
             className="hover:text-color-accent hover:scale-105 transition-all"
             onClick={() => handleEmoji("angry")}
           >
@@ -112,8 +115,8 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
               {emojiCounts.angry}
             </h1>
             <h1 className="text-lg text-center">Angry</h1>
-          </div>
-          <div
+          </button>
+          <button
             className="hover:text-color-accent hover:scale-105 transition-all"
             onClick={() => handleEmoji("sad")}
           >
@@ -122,7 +125,7 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
               {emojiCounts.sad}
             </h1>
             <h1 className="text-lg text-center">Sad</h1>
-          </div>
+          </button>
         </div>
       </div>
       <p className="text-2xl text-color-primary font-bold mt-4">Comment :</p>
