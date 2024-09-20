@@ -6,6 +6,22 @@ import { useState } from "react";
 const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
   const [isCreated, setIsCreated] = useState(false);
   const [comment, setComment] = useState("");
+  const [emojiCounts, setEmojiCounts] = useState({
+    upvote: 0,
+    okee: 0,
+    funny: 0,
+    love: 0,
+    angry: 0,
+    sad: 0,
+  });
+
+  const handleEmoji = (emoji) => {
+    setEmojiCounts((prevCounts) => ({
+      ...prevCounts,
+      [emoji]: prevCounts[emoji] + 1,
+    }));
+  };
+
   const router = useRouter();
 
   const handleInput = (event) => {
@@ -47,34 +63,64 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
         </h1>
         <h2 className="text-lg text-color-primary">0 Respons</h2>
         <div className="grid md:grid-cols-6 grid-cols-3 text-5xl gap-8 pt-6 text-color-primary cursor-pointer">
-          <div className="hover:text-color-accent hover:scale-105 transition-all">
+          <div
+            className="hover:text-color-accent hover:scale-105 transition-all"
+            onClick={() => handleEmoji("upvote")}
+          >
             <h1 className="">👍</h1>
-            <h1 className="text-2xl font-bold text-center">0</h1>
+            <h1 className="text-2xl font-bold text-center">
+              {emojiCounts.upvote}
+            </h1>
             <h1 className="text-lg text-center">Upvote</h1>
           </div>
-          <div className="hover:text-color-accent hover:scale-105 transition-all">
+          <div
+            className="hover:text-color-accent hover:scale-105 transition-all"
+            onClick={() => handleEmoji("okee")}
+          >
             <h1 className="">👌</h1>
-            <h1 className="text-2xl font-bold text-center">0</h1>
+            <h1 className="text-2xl font-bold text-center">
+              {emojiCounts.okee}
+            </h1>
             <h1 className="text-lg text-center">Okee</h1>
           </div>
-          <div className="hover:text-color-accent hover:scale-105 transition-all">
+          <div
+            className="hover:text-color-accent hover:scale-105 transition-all"
+            onClick={() => handleEmoji("funny")}
+          >
             <h1 className="">😁</h1>
-            <h1 className="text-2xl font-bold text-center">0</h1>
+            <h1 className="text-2xl font-bold text-center">
+              {emojiCounts.funny}
+            </h1>
             <h1 className="text-lg text-center">Funny</h1>
           </div>
-          <div className="hover:text-color-accent hover:scale-105 transition-all">
+          <div
+            className="hover:text-color-accent hover:scale-105 transition-all"
+            onClick={() => handleEmoji("love")}
+          >
             <h1 className="">😘</h1>
-            <h1 className="text-2xl font-bold text-center">0</h1>
+            <h1 className="text-2xl font-bold text-center">
+              {emojiCounts.love}
+            </h1>
             <h1 className="text-lg text-center">Love</h1>
           </div>
-          <div className="hover:text-color-accent hover:scale-105 transition-all">
+          <div
+            className="hover:text-color-accent hover:scale-105 transition-all"
+            onClick={() => handleEmoji("angry")}
+          >
             <h1 className="">😤</h1>
-            <h1 className="text-2xl font-bold text-center">0</h1>
+            <h1 className="text-2xl font-bold text-center">
+              {emojiCounts.angry}
+            </h1>
             <h1 className="text-lg text-center">Angry</h1>
           </div>
-          <div className="hover:text-color-accent hover:scale-105 transition-all">
+          <div
+            className="hover:text-color-accent hover:scale-105 transition-all"
+            onClick={() => handleEmoji("sad")}
+          >
             <h1 className="">🥺</h1>
-            <h1 className="text-2xl font-bold text-center">0</h1>
+            <h1 className="text-2xl font-bold text-center">
+              {emojiCounts.sad}
+            </h1>
             <h1 className="text-lg text-center">Sad</h1>
           </div>
         </div>
