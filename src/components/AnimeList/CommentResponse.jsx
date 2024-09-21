@@ -5,21 +5,28 @@ import { useState } from "react";
 
 const CommentResponse = () => {
   const [showOptions, setShowOptions] = useState(false);
+  const [showComment, setShowComment] = useState(false);
   const [thumbs, setThumbs] = useState({
-    thumbsUp : 0,
-    thumbsDown : 0,
-  })
+    thumbsUp: 0,
+    thumbsDown: 0,
+  });
 
   const handleThumbs = (thumbs) => {
     setThumbs((prevCounts) => ({
       ...prevCounts,
-      [thumbs] : prevCounts[thumbs] < 1 ? prevCounts[thumbs] + 1
-      : prevCounts[thumbs] - 1
-    }))
-  } 
+      [thumbs]:
+        prevCounts[thumbs] < 1
+          ? prevCounts[thumbs] + 1
+          : prevCounts[thumbs] - 1,
+    }));
+  };
 
-  const handleCommentResponse = () => {
+  const handleCommentOptions = () => {
     setShowOptions((prev) => !prev);
+  };
+
+  const handleCommentReply = () => {
+    setShowComment((prev) => !prev);
   };
 
   const handleDeleteComment = () => {
@@ -32,24 +39,38 @@ const CommentResponse = () => {
   return (
     <div className="relative text-color-primary flex items-center gap-3 pt-6">
       <button
-        onClick={() => handleThumbs('thumbsUp')}
+        onClick={() => handleThumbs("thumbsUp")}
         className="flex gap-2 hover:text-color-accent transition-all"
       >
         <ThumbsUp size={26} />
         <h1 className="text-lg font-bold">{thumbs.thumbsUp}</h1>
       </button>
       <button
-        onClick={() => handleThumbs('thumbsDown')}
+        onClick={() => handleThumbs("thumbsDown")}
         className="flex gap-2 hover:text-color-accent transition-all"
       >
         <ThumbsDown size={26} />
         <h1 className="text-lg font-bold">{thumbs.thumbsDown}</h1>
       </button>
-      <button className="hover:text-color-accent transition-all font-bold text-lg">
+
+      <button
+        onClick={handleCommentReply}
+        className="hover:text-color-accent transition-all font-bold text-lg"
+      >
         Balas
       </button>
+      {showComment && (
+        <div className="">
+          <textarea
+            // onChange={handleInput}
+            className="h-16 w-64 bg-color-secondary rounded text-color-primary text-xl px-2"
+            // value={comment}
+          />
+        </div>
+      )}
+
       <button
-        onClick={handleCommentResponse}
+        onClick={handleCommentOptions}
         className="hover:text-color-accent transition-all"
       >
         <DotsThreeCircle size={30} />
