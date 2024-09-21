@@ -37,59 +37,61 @@ const CommentResponse = () => {
     setShowOptions(false);
   };
   return (
-    <div className="relative text-color-primary flex items-center gap-3 pt-6">
-      <button
-        onClick={() => handleThumbs("thumbsUp")}
-        className="flex gap-2 hover:text-color-accent transition-all"
-      >
-        <ThumbsUp size={26} />
-        <h1 className="text-lg font-bold">{thumbs.thumbsUp}</h1>
-      </button>
-      <button
-        onClick={() => handleThumbs("thumbsDown")}
-        className="flex gap-2 hover:text-color-accent transition-all"
-      >
-        <ThumbsDown size={26} />
-        <h1 className="text-lg font-bold">{thumbs.thumbsDown}</h1>
-      </button>
+    <div>
+      <div className="relative text-color-primary flex items-center gap-3 pt-6">
+        <button
+          onClick={() => handleThumbs("thumbsUp")}
+          className="flex gap-2 hover:text-color-accent transition-all"
+        >
+          <ThumbsUp size={26} />
+          <h1 className="text-lg font-bold">{thumbs.thumbsUp}</h1>
+        </button>
+        <button
+          onClick={() => handleThumbs("thumbsDown")}
+          className="flex gap-2 hover:text-color-accent transition-all"
+        >
+          <ThumbsDown size={26} />
+          <h1 className="text-lg font-bold">{thumbs.thumbsDown}</h1>
+        </button>
 
-      <button
-        onClick={handleCommentReply}
-        className="hover:text-color-accent transition-all font-bold text-lg"
-      >
-        Balas
-      </button>
+        <button
+          onClick={handleCommentReply}
+          className="hover:text-color-accent transition-all font-bold text-lg"
+        >
+          Balas
+        </button>
+
+        <button
+          onClick={handleCommentOptions}
+          className="hover:text-color-accent transition-all"
+        >
+          <DotsThreeCircle size={30} />
+        </button>
+
+        {showOptions && (
+          <div className="absolute left-52 rounded bg-color-secondary text-color-primary text-md">
+            <button
+              onClick={handleDeleteComment}
+              className="w-48 hover:bg-color-accent transition-all"
+            >
+              Delete Comment
+            </button>
+            <button
+              onClick={handleCancelComment}
+              className="w-48 hover:bg-color-accent transition-all"
+            >
+              Cancel
+            </button>
+          </div>
+        )}
+      </div>
       {showComment && (
-        <div className="">
+        <div className="pt-2">
           <textarea
             // onChange={handleInput}
-            className="h-16 w-64 bg-color-secondary rounded text-color-primary text-xl px-2"
+            className="h-24 w-72 bg-color-secondary rounded text-color-primary text-xl px-2"
             // value={comment}
           />
-        </div>
-      )}
-
-      <button
-        onClick={handleCommentOptions}
-        className="hover:text-color-accent transition-all"
-      >
-        <DotsThreeCircle size={30} />
-      </button>
-
-      {showOptions && (
-        <div className="absolute left-52 rounded bg-color-secondary text-color-primary text-md">
-          <button
-            onClick={handleDeleteComment}
-            className="w-48 hover:bg-color-accent transition-all"
-          >
-            Delete Comment
-          </button>
-          <button
-            onClick={handleCancelComment}
-            className="w-48 hover:bg-color-accent transition-all"
-          >
-            Cancel
-          </button>
         </div>
       )}
     </div>
