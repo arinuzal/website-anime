@@ -18,12 +18,12 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
   const handleEmoji = (emoji) => {
     setEmojiCounts((prevCounts) => ({
       ...prevCounts,
-      [emoji]: prevCounts[emoji] < 1 ? prevCounts[emoji] + 1
-       : prevCounts[emoji] - 1
+      [emoji]:
+        prevCounts[emoji] < 1 ? prevCounts[emoji] + 1 : prevCounts[emoji] - 1,
     }));
   };
 
- const totalResponse = Object.values(emojiCounts).reduce((a, b) => a + b, 0)
+  const totalResponse = Object.values(emojiCounts).reduce((a, b) => a + b, 0);
 
   const router = useRouter();
 
@@ -136,17 +136,19 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
           Post success, wait a minute...
         </p>
       )}
-      <textarea
-        onChange={handleInput}
-        className="h-32 w-full bg-color-secondary rounded text-color-primary text-xl px-2"
-        value={comment}
-      />
-      <button
-        onClick={handlePost}
-        className="w-36 py-2 text-lg font-bold bg-color-secondary text-color-primary rounded hover:bg-color-accent"
-      >
-        Post Comment
-      </button>
+      <div className="relative h-40">
+        <textarea
+          onChange={handleInput}
+          className="h-full w-full bg-color-secondary rounded text-color-primary text-xl px-2"
+          value={comment}
+        />
+        <button
+          onClick={handlePost}
+          className="absolute bottom-0 right-0 w-36 py-2 text-lg font-bold bg-color-tersier text-color-primary rounded hover:bg-color-accent"
+        >
+          Post Comment
+        </button>
+      </div>
     </div>
   );
 };

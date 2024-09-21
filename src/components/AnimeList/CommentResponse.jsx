@@ -86,12 +86,17 @@ const CommentResponse = () => {
         )}
       </div>
       {showComment && (
-        <div className="pt-2">
+        <div className="mt-6 w-72 h-32 relative">
           <textarea
             // onChange={handleInput}
-            className="h-24 w-72 bg-color-secondary rounded text-color-primary text-xl px-2"
+            className="h-full w-full bg-color-secondary rounded text-color-primary text-xl px-2"
             // value={comment}
           />
+          <div className="absolute bottom-0 right-0">
+            <button className="text-color-primary bg-color-tersier p-2 rounded hover:bg-color-accent transition-all">
+              Post Comment
+            </button>
+          </div>
         </div>
       )}
     </div>
