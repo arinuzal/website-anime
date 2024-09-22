@@ -22,11 +22,11 @@ const CommentBox = async ({
               key={data.id}
               className="p-4 border-2 border-color-accent rounded"
             >
-              <div className="relative flex items-center gap-2">
+              <div className="relative flex items-center gap-2 w-full">
                 <div className="absolute top-1">
                   <img className="imageComment rounded" src={user?.image}></img>
                 </div>
-                <div className="pl-20 break-words w-64">
+                <div className="pl-20 break-words w-full">
                   <p className="text-lg text-color-primary font-bold ml-2">
                     {data.username}
                   </p>

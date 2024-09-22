@@ -1,5 +1,6 @@
 import { authUserSession } from "@/libs/auth-libs";
 import prisma from "@/libs/prisma";
+import CommentResponse from "./CommentResponse";
 
 export const ReplyComment = async ({ anime_mal_id }) => {
   const dataUser = await prisma.replyComment.findMany({
@@ -10,12 +11,12 @@ export const ReplyComment = async ({ anime_mal_id }) => {
   console.log(dataUser)
 
   return (
-    <div className="p-6">
+    <div className="p-6 w-full">
       {dataUser.map((data) => {
           return (
             <div
               key={data.id}
-              className="p-4 border-color-accent rounded w-64"
+              className="p-4 border-2 border-color-accent rounded w-3/4"
             >
               <div className="relative flex items-center gap-2">
                 <div className="absolute top-1">
@@ -27,7 +28,8 @@ export const ReplyComment = async ({ anime_mal_id }) => {
                   </p>
                   <p className="text-md text-color-primary ml-2 mt-2">
                     {data.comment}
-                  </p>                
+                  </p> 
+                  <CommentResponse />               
                 </div>
               </div>
             </div>
