@@ -1,11 +1,14 @@
 "use client";
 
 import { DotsThreeCircle, ThumbsDown, ThumbsUp } from "@phosphor-icons/react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-const CommentResponse = () => {
+const CommentResponse = ({username, anime_title, anime_mal_id, user_email}) => {
   const [showOptions, setShowOptions] = useState(false);
   const [showComment, setShowComment] = useState(false);
+  const [isCreated, setIsCreated] = useState(false);
+  const [comment, setComment] = useState("");
   const [thumbs, setThumbs] = useState({
     thumbsUp: 0,
     thumbsDown: 0,
@@ -36,6 +39,40 @@ const CommentResponse = () => {
   const handleCancelComment = () => {
     setShowOptions(false);
   };
+
+  const router = useRouter();
+
+  const handleInput = (event) => {
+    setComment(event.target.value);
+  };
+
+  const handlePost = async (event) => {
+    event.preventDefault();
+
+    if (comment.length <= 3 || comment.trim() == "") return;
+
+    setIsCreated(true);
+
+    const data = { username, comment, anime_title, anime_mal_id, user_email };
+
+    const response = await fetch("/api/v1/replyComment", {
+      method: "POST",
+      body: JSON.stringify(data),
+    });
+
+    const Postcomment = await response.json();
+
+    if (Postcomment.isCreated) {
+      setTimeout(function () {
+        setIsCreated(false);
+        router.refresh();
+      }, 3000);
+
+      setComment("");
+    }
+    return;
+  };
+
   return (
     <div>
       <div className="relative text-color-primary flex items-center gap-3 pt-6">
@@ -85,15 +122,23 @@ const CommentResponse = () => {
           </div>
         )}
       </div>
+      {isCreated && (
+        <p className="text-xl text-color-primary">
+          Post success, wait a minute...
+        </p>
+      )}
       {showComment && (
         <div className="mt-6 w-72 h-32 relative">
           <textarea
-            // onChange={handleInput}
+            onChange={handleInput}
             className="h-full w-full bg-color-secondary rounded text-color-primary text-xl px-2"
-            // value={comment}
+            value={comment}
           />
           <div className="absolute bottom-0 right-0">
-            <button className="text-color-primary bg-color-tersier p-2 rounded hover:bg-color-accent transition-all">
+            <button
+              onClick={handlePost}
+              className="text-color-primary bg-color-tersier p-2 rounded hover:bg-color-accent transition-all"
+            >
               Post Comment
             </button>
           </div>

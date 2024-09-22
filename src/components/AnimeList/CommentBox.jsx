@@ -1,8 +1,14 @@
 import { authUserSession } from "@/libs/auth-libs";
 import prisma from "@/libs/prisma";
 import CommentResponse from "./CommentResponse";
+import ReplyComment from "./ReplyComment";
 
-const CommentBox = async ({ anime_mal_id }) => {
+const CommentBox = async ({
+  username,
+  anime_title,
+  anime_mal_id,
+  user_email,
+}) => {
   const dataUser = await prisma.comment.findMany({ where: { anime_mal_id } });
   const session = await authUserSession();
   const user = session?.user;
@@ -27,7 +33,13 @@ const CommentBox = async ({ anime_mal_id }) => {
                   <p className="text-md text-color-primary ml-2 mt-2">
                     {data.comment}
                   </p>
-                  <CommentResponse />
+                  <CommentResponse
+                    username={username}
+                    anime_title={anime_title}
+                    anime_mal_id={anime_mal_id}
+                    user_email={user_email}
+                  />
+                  <ReplyComment anime_mal_id={anime_mal_id}/>
                 </div>
               </div>
             </div>

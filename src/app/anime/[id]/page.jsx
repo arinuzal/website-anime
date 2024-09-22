@@ -140,7 +140,14 @@ const Page = async ({ params: { id } }) => {
               user_email={user?.email}
             />
           )}
-          {user && <CommentBox anime_mal_id={id} />}
+          {user && (
+            <CommentBox
+              username={user?.name}
+              anime_title={anime.data.title}
+              anime_mal_id={id}
+              user_email={user?.email}
+            />
+          )}
         </div>
       </div>
     </div>
