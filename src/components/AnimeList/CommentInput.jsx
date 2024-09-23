@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import ReplyComment from "./ReplyComment";
 
 const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
   const [isCreated, setIsCreated] = useState(false);
@@ -38,7 +39,7 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
 
     setIsCreated(true);
 
-    const data = { username, comment, anime_title, anime_mal_id, user_email };
+    const data = { username, comment, replyComment : "", anime_title, anime_mal_id, user_email };
 
     const response = await fetch("/api/v1/comment", {
       method: "POST",

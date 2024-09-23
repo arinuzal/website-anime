@@ -12,7 +12,6 @@ const CommentBox = async ({
   const dataUser = await prisma.comment.findMany({ where: { anime_mal_id } });
   const session = await authUserSession();
   const user = session?.user;
-
   return (
     <div className="pt-8">
       <div>
@@ -39,7 +38,7 @@ const CommentBox = async ({
                     anime_mal_id={anime_mal_id}
                     user_email={user_email}
                   />
-                  <ReplyComment anime_mal_id={anime_mal_id}/>
+                  <ReplyComment id={data.id} comment={data.comment}/>
                 </div>
               </div>
             </div>

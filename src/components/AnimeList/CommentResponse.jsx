@@ -8,7 +8,7 @@ const CommentResponse = ({username, anime_title, anime_mal_id, user_email}) => {
   const [showOptions, setShowOptions] = useState(false);
   const [showComment, setShowComment] = useState(false);
   const [isCreated, setIsCreated] = useState(false);
-  const [comment, setComment] = useState("");
+  const [replyComment, setReplyComment] = useState("");
   const [thumbs, setThumbs] = useState({
     thumbsUp: 0,
     thumbsDown: 0,
@@ -43,19 +43,19 @@ const CommentResponse = ({username, anime_title, anime_mal_id, user_email}) => {
   const router = useRouter();
 
   const handleInput = (event) => {
-    setComment(event.target.value);
+    setReplyComment(event.target.value);
   };
 
   const handlePost = async (event) => {
     event.preventDefault();
 
-    if (comment.length <= 3 || comment.trim() == "") return;
+    if (replyComment.length <= 3 || replyComment.trim() == "") return;
 
     setIsCreated(true);
 
-    const data = { username, comment, anime_title, anime_mal_id, user_email };
+    const data = { replyComment };
 
-    const response = await fetch("/api/v1/replyComment", {
+    const response = await fetch("/api/v1/comment", {
       method: "POST",
       body: JSON.stringify(data),
     });
@@ -68,7 +68,7 @@ const CommentResponse = ({username, anime_title, anime_mal_id, user_email}) => {
         router.refresh();
       }, 3000);
 
-      setComment("");
+      setReplyComment("");
     }
     return;
   };
@@ -132,7 +132,7 @@ const CommentResponse = ({username, anime_title, anime_mal_id, user_email}) => {
           <textarea
             onChange={handleInput}
             className="h-full w-full bg-color-secondary rounded text-color-primary text-xl px-2"
-            value={comment}
+            value={replyComment}
           />
           <div className="absolute bottom-0 right-0">
             <button
