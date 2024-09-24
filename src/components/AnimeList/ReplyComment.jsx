@@ -2,13 +2,13 @@ import { authUserSession } from "@/libs/auth-libs";
 import prisma from "@/libs/prisma";
 import CommentResponse from "./CommentResponse";
 
-export const ReplyComment = async ({ id }) => {
+export const ReplyComment = async ({ comment }) => {
   const dataUser = await prisma.comment.findMany({
-    where: { id },
+    where: { comment },
   });
   const session = await authUserSession();
   const user = session?.user;
-  console.log({dataUser})
+  console.log(dataUser)
 
   return (
     <div className="p-6 w-full">
@@ -27,7 +27,7 @@ export const ReplyComment = async ({ id }) => {
                     {data.username}
                   </p>
                   <p className="text-md text-color-primary ml-2 mt-2">
-                    {data.reply_comment}
+                    {data.replyComment}
                   </p> 
                   <CommentResponse />               
                 </div>

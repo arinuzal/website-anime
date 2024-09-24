@@ -4,7 +4,13 @@ import { DotsThreeCircle, ThumbsDown, ThumbsUp } from "@phosphor-icons/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-const CommentResponse = ({username, anime_title, anime_mal_id, user_email}) => {
+const CommentResponse = ({
+  username,
+  comment,
+  anime_title,
+  anime_mal_id,
+  user_email,
+}) => {
   const [showOptions, setShowOptions] = useState(false);
   const [showComment, setShowComment] = useState(false);
   const [isCreated, setIsCreated] = useState(false);
@@ -53,15 +59,21 @@ const CommentResponse = ({username, anime_title, anime_mal_id, user_email}) => {
 
     setIsCreated(true);
 
-    const data = { replyComment };
+    const data = {
+      username,
+      comment,
+      replyComment,
+      anime_title,
+      anime_mal_id,
+      user_email,
+    };
 
-    const response = await fetch("/api/v1/comment", {
+    const response = await fetch("/api/v1/replyComment", {
       method: "POST",
       body: JSON.stringify(data),
     });
 
     const Postcomment = await response.json();
-
     if (Postcomment.isCreated) {
       setTimeout(function () {
         setIsCreated(false);
