@@ -3,7 +3,7 @@ import prisma from "@/libs/prisma";
 import CommentResponse from "./CommentResponse";
 
 export const ReplyComment = async ({ comment }) => {
-  const dataUser = await prisma.comment.findMany({
+  const dataUser = await prisma.replyComment.findMany({
     where: { comment },
   });
   const session = await authUserSession();

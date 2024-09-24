@@ -4,7 +4,7 @@ export async function POST(request) {
   const { username, comment, anime_title, anime_mal_id, user_email} =
     await request.json();
 
-  data = { username, comment, anime_title, anime_mal_id, user_email };
+  const data = { username, comment, anime_title, anime_mal_id, user_email };
 
   // let data;
   // if (replyComment) {
