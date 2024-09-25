@@ -1,8 +1,8 @@
 import prisma from "@/libs/prisma";
 
 export async function POST(request) {
-  const { username, comment, replyComment, anime_title, anime_mal_id, user_email } = await request.json();
-  const data = { username, comment, replyComment, anime_title, anime_mal_id, user_email }
+  const { username, commentId, comment, replyComment, anime_title, anime_mal_id, user_email } = await request.json();
+  const data = { username, commentId, comment, replyComment, anime_title, anime_mal_id, user_email }
 
   const createReplyComment = await prisma.replyComment.create( { data } )
 

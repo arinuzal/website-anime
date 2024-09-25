@@ -30,14 +30,17 @@ model Comment    {
    anime_title     String?
    anime_mal_id    String
    user_email      String
+   createdAt       DateTime @default(now())
+   updatedAt       DateTime @updatedAt
 }
 
-// model replyComment    {
-//    id              Int @id @default(autoincrement())
-//    username        String
-//    comment         String
-//    replyComment    String
-//    anime_title     String?
-//    anime_mal_id    String
-//    user_email      String
-// }
+model replyComment    {
+   id              Int @id @default(autoincrement())
+   username        String
+   comment         String
+   replyComment    String
+   anime_title     String?
+   anime_mal_id    String
+   user_email      String
+   createdAt       DateTime @default(now())
+}

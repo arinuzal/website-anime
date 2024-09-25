@@ -2,13 +2,13 @@ import { authUserSession } from "@/libs/auth-libs";
 import prisma from "@/libs/prisma";
 import CommentResponse from "./CommentResponse";
 
-export const ReplyComment = async ({ comment }) => {
+export const ReplyComment = async ({ anime_mal_id }) => {
   const dataUser = await prisma.replyComment.findMany({
-    where: { comment },
+    where: { anime_mal_id },
   });
   const session = await authUserSession();
   const user = session?.user;
-  console.log(dataUser)
+  // console.log(dataUser)
 
   return (
     <div className="p-6 w-full">
