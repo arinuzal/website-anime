@@ -9,15 +9,15 @@ const CommentBox = async ({
   anime_mal_id,
   user_email,
 }) => {
-  const dataUser = await prisma.comment.findMany({ where: { anime_mal_id } });
+  const dataUserComment = await prisma.comment.findMany({
+    where: { anime_mal_id },
+  });
   const session = await authUserSession();
-  const dataUserReplyComment = await prisma.replyComment.findMany({ where: { anime_mal_id } })
   const user = session?.user;
-  console.log(dataUserReplyComment)
   return (
     <div className="pt-8">
       <div>
-        {dataUser.map((data) => {
+        {dataUserComment.map((data) => {
           return (
             <div
               key={data.id}
@@ -41,7 +41,11 @@ const CommentBox = async ({
                     anime_mal_id={anime_mal_id}
                     user_email={user_email}
                   />
-                  <ReplyComment anime_mal_id={anime_mal_id} comment={data.comment}/>
+                  <ReplyComment
+                    anime_mal_id={anime_mal_id}
+                    comment={data.comment}
+                  />
+                  ;
                 </div>
               </div>
             </div>

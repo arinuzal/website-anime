@@ -61,7 +61,6 @@ const CommentResponse = ({
 
     const data = {
       username,
-      commentId,
       comment,
       replyComment,
       anime_title,
