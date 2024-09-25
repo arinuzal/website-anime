@@ -39,7 +39,7 @@ const CommentBox = async ({
                     anime_mal_id={anime_mal_id}
                     user_email={user_email}
                   />
-                  <ReplyComment comment={data.comment}/>
+                  <ReplyComment/>
                 </div>
               </div>
             </div>

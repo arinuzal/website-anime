@@ -6,7 +6,7 @@ import { useState } from "react";
 
 const CommentResponse = ({
   username,
-  comment,
+  // comment,
   anime_title,
   anime_mal_id,
   user_email,
@@ -14,7 +14,7 @@ const CommentResponse = ({
   const [showOptions, setShowOptions] = useState(false);
   const [showComment, setShowComment] = useState(false);
   const [isCreated, setIsCreated] = useState(false);
-  const [replyComment, setReplyComment] = useState("");
+  const [comment, setComment] = useState("");
   const [thumbs, setThumbs] = useState({
     thumbsUp: 0,
     thumbsDown: 0,
@@ -49,26 +49,25 @@ const CommentResponse = ({
   const router = useRouter();
 
   const handleInput = (event) => {
-    setReplyComment(event.target.value);
+    setComment(event.target.value);
   };
 
   const handlePost = async (event) => {
     event.preventDefault();
 
-    if (replyComment.length <= 3 || replyComment.trim() == "") return;
+    if (comment.length <= 3 || comment.trim() == "") return;
 
     setIsCreated(true);
 
     const data = {
       username,
       comment,
-      replyComment,
       anime_title,
       anime_mal_id,
       user_email,
     };
 
-    const response = await fetch("/api/v1/replyComment", {
+    const response = await fetch("/api/v1/comment", {
       method: "POST",
       body: JSON.stringify(data),
     });
@@ -80,7 +79,7 @@ const CommentResponse = ({
         router.refresh();
       }, 3000);
 
-      setReplyComment("");
+      setComment("");
     }
     return;
   };
