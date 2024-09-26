@@ -50,6 +50,7 @@ const CommentBox = async ({
                     anime_mal_id={anime_mal_id}
                     user_email={user_email}
                   />
+                  <NestedReplyComment anime_mal_id={anime_mal_id} comment={data.comment}/>
                 </div>
               </div>
             </div>
