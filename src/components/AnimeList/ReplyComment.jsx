@@ -1,24 +1,23 @@
 import { authUserSession } from "@/libs/auth-libs";
 import prisma from "@/libs/prisma";
-import CommentResponse from "./CommentResponse";
+// import CommentResponse from "./CommentResponse";
+import NestedReplyComment from "./NestedReplyComment";
 
-export const ReplyComment = async ({ anime_mal_id, comment }) => {
+export const ReplyComment = async ({ anime_mal_id, comment, id }) => {
   const dataUser = await prisma.replyComment.findMany({
-    where: { anime_mal_id, comment },
+    where: { anime_mal_id, comment, id },
   });
   const session = await authUserSession();
   const user = session?.user;
-  // console.log(dataUser)
+  console.log(dataUser)
 
   return (
-    <div className="p-6 w-full">
+    <div>
       {dataUser.map((data) => {
           return (
             <div
-              key={data.id}
-              className="p-4 border-2 border-color-accent rounded w-3/4"
             >
-              <div className="relative flex items-center gap-2">
+              {/* <div className="relative flex items-center gap-2">
                 <div className="absolute top-1">
                   <img className="imageComment rounded" src={user?.image}></img>
                 </div>
@@ -29,9 +28,10 @@ export const ReplyComment = async ({ anime_mal_id, comment }) => {
                   <p className="text-md text-color-primary ml-2 mt-2">
                     {data.replyComment}
                   </p> 
-                  <CommentResponse />               
+                  <CommentResponse />  
                 </div>
-              </div>
+              </div> */}
+              <NestedReplyComment replyComment={data.replyComment} />             
             </div>
           );
         })}

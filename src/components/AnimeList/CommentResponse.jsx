@@ -58,9 +58,7 @@ const CommentResponse = ({
     if (replyComment.length <= 3 || replyComment.trim() == "") return;
 
     setIsCreated(true);
-    const type = "replyComment"
     const data = {
-      type,
       username,
       comment,
       replyComment,
@@ -69,7 +67,7 @@ const CommentResponse = ({
       user_email,
     };
 
-    const response = await fetch("/api/v1/comment", {
+    const response = await fetch("/api/v1/replyComment", {
       method: "POST",
       body: JSON.stringify(data),
     });
