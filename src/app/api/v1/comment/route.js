@@ -9,22 +9,28 @@ export async function POST(request) {
     anime_title,
     anime_mal_id,
     user_email,
-    commentId,
   } = await request.json();
 
-  let data, createComment 
+  let data, createRecord 
 
   if (type === "comment") {
     data = { username, comment, anime_title, anime_mal_id, user_email };
-    createComment = await prisma.comment.create({ data });
+    createRecord = await prisma.comment.create({ data });
   } else if (type === "replyComment") {
-    data = { username, commentId, comment, replyComment, anime_title, anime_mal_id, user_email }
-    createComment = await prisma.replyComment.create({ data });
+    data = { username, comment, replyComment, anime_title, anime_mal_id, user_email }
+    createRecord = await prisma.replyComment.create({ data });
   }
 
-  if (!createComment) return Response.json({ status: 500, isCreated: false });
-  else return Response.json({ status: 200, isCreated: true });
+  if (!createRecord) {
+    return new Response(JSON.stringify({ status: 500, isCreated: false }), { status: 500 });
+  } else {
+    return new Response(JSON.stringify({ status: 200, isCreated: true }), { status: 200 });
+  }
 }
+
+//   if (!createComment) return Response.json({ status: 500, isCreated: false });
+//   else return Response.json({ status: 200, isCreated: true });
+// }
 
 
 

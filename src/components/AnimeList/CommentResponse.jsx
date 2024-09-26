@@ -59,11 +59,9 @@ const CommentResponse = ({
 
     setIsCreated(true);
     const type = "replyComment"
-    const commentId = 1
     const data = {
       type,
       username,
-      commentId,
       comment,
       replyComment,
       anime_title,
@@ -71,7 +69,7 @@ const CommentResponse = ({
       user_email,
     };
 
-    const response = await fetch("/api/v1/replyComment", {
+    const response = await fetch("/api/v1/comment", {
       method: "POST",
       body: JSON.stringify(data),
     });

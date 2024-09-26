@@ -14,6 +14,7 @@ const CommentBox = async ({
   });
   const session = await authUserSession();
   const user = session?.user;
+  // console.log(dataUserComment)
   return (
     <div className="pt-8">
       <div>
