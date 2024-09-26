@@ -2,6 +2,7 @@ import { authUserSession } from "@/libs/auth-libs";
 import prisma from "@/libs/prisma";
 import CommentResponse from "./CommentResponse";
 import ReplyComment from "./ReplyComment";
+import NestedReplyComment from "./NestedReplyComment";
 
 const CommentBox = async ({
   username,
@@ -14,7 +15,7 @@ const CommentBox = async ({
   });
   const session = await authUserSession();
   const user = session?.user;
-  console.log(dataUserComment)
+  // console.log(dataUserComment);
   return (
     <div className="pt-8">
       <div>
@@ -43,10 +44,12 @@ const CommentBox = async ({
                     user_email={user_email}
                   />
                   <ReplyComment
-                    anime_mal_id={anime_mal_id}
+                    username={username}
                     comment={data.comment}
+                    anime_title={anime_title}
+                    anime_mal_id={anime_mal_id}
+                    user_email={user_email}
                   />
-                  ;
                 </div>
               </div>
             </div>
