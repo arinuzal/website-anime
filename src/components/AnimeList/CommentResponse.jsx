@@ -58,9 +58,12 @@ const CommentResponse = ({
     if (replyComment.length <= 3 || replyComment.trim() == "") return;
 
     setIsCreated(true);
-
+    const type = "replyComment"
+    const commentId = 1
     const data = {
+      type,
       username,
+      commentId,
       comment,
       replyComment,
       anime_title,

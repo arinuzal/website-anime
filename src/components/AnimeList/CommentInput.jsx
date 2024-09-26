@@ -37,8 +37,9 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
     if (comment.length <= 3 || comment.trim() == "") return;
 
     setIsCreated(true);
-   
-    const data = { username, comment, anime_title, anime_mal_id, user_email };
+
+    const type = "comment"
+    const data = { type, username, comment, anime_title, anime_mal_id, user_email };
 
     const response = await fetch("/api/v1/comment", {
       method: "POST",
