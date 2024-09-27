@@ -8,7 +8,7 @@ export const Nested2ReplyComment = async ({ replyComment }) => {
   });
   const session = await authUserSession();
   const user = session?.user;
-  console.log(dataUser);
+  // console.log(dataUser);
 
   return (
     <div className="p-6 w-full">

@@ -12,10 +12,13 @@ const CommentBox = async ({
 }) => {
   const dataUserComment = await prisma.comment.findMany({
     where: { anime_mal_id },
+    include: {
+      replies: true,
+    },
   });
   const session = await authUserSession();
   const user = session?.user;
-  // console.log(dataUserComment);
+  console.log(dataUserComment);
   return (
     <div className="pt-8">
       <div>
@@ -50,7 +53,9 @@ const CommentBox = async ({
                     anime_mal_id={anime_mal_id}
                     user_email={user_email}
                   />
-                  <NestedReplyComment anime_mal_id={anime_mal_id} comment={data.comment}/>
+                  {data.replies.map((reply) => {
+                    <NestedReplyComment anime_mal_id={anime_mal_id} comment={data.comment}/>
+                  })}
                 </div>
               </div>
             </div>
