@@ -1,6 +1,7 @@
 import prisma from "@/libs/prisma";
 import { authUserSession } from "@/libs/auth-libs";
 import CommentResponse from "./CommentResponse";
+import NestedReplyComment from "./NestedReplyComment";
 
 export const ReplyComment = async ({
   username,
@@ -43,6 +44,7 @@ export const ReplyComment = async ({
                   user_email={user_email}
                   commentId={data.id}
                 />
+                <NestedReplyComment replyComment={data.replyComment}/>
               </div>
             </div>
           </div>

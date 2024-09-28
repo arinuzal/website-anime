@@ -15,7 +15,7 @@ export const NestedReplyComment = async ({
   replyComment,
 }) => {
   const dataUser = await prisma.replyComment.findMany({
-    where: { key },
+    where: { replyComment },
   });
   const session = await authUserSession();
   const user = session?.user

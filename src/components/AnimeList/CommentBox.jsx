@@ -54,7 +54,7 @@ const CommentBox = async ({
                     anime_mal_id={anime_mal_id}
                     user_email={user_email}
                   />
-                  {data.replies.map((reply) => {
+                  {/* {data.replies.map((reply) => {
                     return (
                       <NestedReplyComment
                       username={username}
@@ -67,7 +67,7 @@ const CommentBox = async ({
                       createdAt={reply.createdAt}
                       />
                     )
-                  })}
+                  })} */}
                 </div>
               </div>
             </div>
