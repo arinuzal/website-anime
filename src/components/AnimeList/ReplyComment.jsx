@@ -1,5 +1,5 @@
-import { authUserSession } from "@/libs/auth-libs";
 import prisma from "@/libs/prisma";
+import { authUserSession } from "@/libs/auth-libs";
 import CommentResponse from "./CommentResponse";
 
 export const ReplyComment = async ({
@@ -14,7 +14,7 @@ export const ReplyComment = async ({
   });
   const session = await authUserSession();
   const user = session?.user;
-  console.log(dataUser);
+  // console.log(dataUser);
 
   return (
     <div className="p-6 w-full">
@@ -37,10 +37,11 @@ export const ReplyComment = async ({
                 </p>
                 <CommentResponse
                   username={username}
-                  comment={data.comment}
+                  comment={comment}
                   anime_title={anime_title}
                   anime_mal_id={anime_mal_id}
                   user_email={user_email}
+                  commentId={data.id}
                 />
               </div>
             </div>

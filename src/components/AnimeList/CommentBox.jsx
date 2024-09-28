@@ -18,7 +18,7 @@ const CommentBox = async ({
   });
   const session = await authUserSession();
   const user = session?.user;
-  console.log(dataUserComment);
+  // console.log(dataUserComment)
   return (
     <div className="pt-8">
       <div>
@@ -45,6 +45,7 @@ const CommentBox = async ({
                     anime_title={anime_title}
                     anime_mal_id={anime_mal_id}
                     user_email={user_email}
+                    commentId={data.id}
                   />
                   <ReplyComment
                     username={username}
@@ -54,7 +55,18 @@ const CommentBox = async ({
                     user_email={user_email}
                   />
                   {data.replies.map((reply) => {
-                    <NestedReplyComment anime_mal_id={anime_mal_id} comment={data.comment}/>
+                    return (
+                      <NestedReplyComment
+                      username={username}
+                      comment={data.comment}
+                      anime_title={anime_title}
+                      anime_mal_id={anime_mal_id}
+                      user_email={user_email}
+                      key={reply.id}
+                      replyComment={reply.replyComment}
+                      createdAt={reply.createdAt}
+                      />
+                    )
                   })}
                 </div>
               </div>
