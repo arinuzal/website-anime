@@ -15,7 +15,7 @@ export const ReplyComment = async ({
   });
   const session = await authUserSession();
   const user = session?.user;
-  // console.log(dataUser);
+  console.log(dataUser);
 
   return (
     <div className="p-6 w-full">
@@ -44,7 +44,8 @@ export const ReplyComment = async ({
                   user_email={user_email}
                   commentId={data.id}
                 />
-                <NestedReplyComment replyComment={data.replyComment}/>
+                {/* <ReplyComment /> */}
+                {/* <NestedReplyComment replyComment={data.replyComment}/> */}
               </div>
             </div>
           </div>

@@ -17,7 +17,7 @@ export const NestedReplyComment = async ({
   });
   const session = await authUserSession();
   const user = session?.user
-  console.log(dataUser)
+  // console.log(dataUser)
   return (
     <div className="p-6 w-full">
       {dataUser.map((data) => {

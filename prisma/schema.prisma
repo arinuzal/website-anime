@@ -30,7 +30,7 @@ model Comment    {
    anime_title     String?
    anime_mal_id    String
    user_email      String
-   replies         ReplyComment[]
+   // replies         ReplyComment[]
    createdAt       DateTime @default(now())
    updatedAt       DateTime @updatedAt
 }
@@ -44,6 +44,6 @@ model ReplyComment    {
    anime_mal_id    String
    user_email      String
    commentId       Int
-   commentRelation Comment @relation(fields: [commentId], references: [id])
+   // commentRelation Comment @relation(fields: [commentId], references: [id])
    createdAt       DateTime @default(now())
 }
