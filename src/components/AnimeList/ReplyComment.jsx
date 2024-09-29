@@ -1,7 +1,6 @@
 import prisma from "@/libs/prisma";
 import { authUserSession } from "@/libs/auth-libs";
 import CommentResponse from "./CommentResponse";
-import NestedReplyComment from "./NestedReplyComment";
 
 export const ReplyComment = async ({
   username,
@@ -9,13 +8,18 @@ export const ReplyComment = async ({
   anime_title,
   anime_mal_id,
   user_email,
+  commentId,
+  depth = 0,
+  maxDepth = 3,
 }) => {
   const dataUser = await prisma.replyComment.findMany({
-    where: { anime_mal_id, comment },
+    where: { commentId },
   });
   const session = await authUserSession();
   const user = session?.user;
   console.log(dataUser);
+
+  if (depth > maxDepth) return null;
 
   return (
     <div className="p-6 w-full">
@@ -44,8 +48,7 @@ export const ReplyComment = async ({
                   user_email={user_email}
                   commentId={data.id}
                 />
-                {/* <ReplyComment /> */}
-                {/* <NestedReplyComment replyComment={data.replyComment}/> */}
+                <ReplyComment commentId={data.id} depth={depth + 1} maxDepth={maxDepth}/>
               </div>
             </div>
           </div>

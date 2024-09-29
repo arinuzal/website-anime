@@ -66,12 +66,7 @@ const CommentResponse = ({
       anime_title,
       anime_mal_id,
       user_email,
-      // commentId,
-      commentRelation: {
-        connect: {
-          id: commentId,  
-        },
-      },
+      commentId
     };
 
     const response = await fetch("/api/v1/replyComment", {
