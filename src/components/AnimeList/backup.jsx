@@ -1,0 +1,66 @@
+import prisma from "@/libs/prisma";
+import { authUserSession } from "@/libs/auth-libs";
+import CommentResponse from "./CommentResponse";
+
+export const ReplyComment = async ({
+  username,
+  comment,
+  anime_title,
+  anime_mal_id,
+  user_email,
+  commentId,
+  depth = 0,
+  maxDepth = 5,
+}) => {
+  const dataUser = await prisma.replyComment.findMany({
+    where: { commentId },
+  });
+  const session = await authUserSession();
+  const user = session?.user;
+  console.log(dataUser);
+
+  if (depth > maxDepth) return null;
+
+  return (
+    <div className="w-full">
+      {dataUser.map((data) => {
+        return (
+          <div key={data.id} className="p-4 w-3/4">
+            <div className="relative flex items-center gap-2">
+              <div className="absolute top-1">
+                <img className="imageComment rounded" src={user?.image}></img>
+              </div>
+              <div className="pl-20 break-words w-64">
+                <p className="text-lg text-color-primary font-bold ml-2">
+                  {data.username}
+                </p>
+                <p className="text-md text-color-primary ml-2 mt-2">
+                  {data.replyComment}
+                </p>
+                <CommentResponse
+                  username={username}
+                  comment={comment}
+                  anime_title={anime_title}
+                  anime_mal_id={anime_mal_id}
+                  user_email={user_email}
+                  commentId={data.id}
+                />
+                <ReplyComment
+                  commentId={data.id}
+                  username={username}
+                  comment={comment}
+                  anime_title={anime_title}
+                  anime_mal_id={anime_mal_id}
+                  user_email={user_email}
+                  depth={depth + 1}
+                  maxDepth={maxDepth}
+                />
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+export default ReplyComment;

@@ -10,7 +10,7 @@ export const ReplyComment = async ({
   user_email,
   commentId,
   depth = 0,
-  maxDepth = 3,
+  maxDepth = 5,
 }) => {
   const dataUser = await prisma.replyComment.findMany({
     where: { commentId },
@@ -22,13 +22,10 @@ export const ReplyComment = async ({
   if (depth > maxDepth) return null;
 
   return (
-    <div className="p-6 w-full">
+    <div className="w-full">
       {dataUser.map((data) => {
         return (
-          <div
-            key={data.id}
-            className="p-4 border-2 border-color-accent rounded w-3/4"
-          >
+          <div key={data.id} className="p-4 w-3/4">
             <div className="relative flex items-center gap-2">
               <div className="absolute top-1">
                 <img className="imageComment rounded" src={user?.image}></img>
@@ -48,7 +45,16 @@ export const ReplyComment = async ({
                   user_email={user_email}
                   commentId={data.id}
                 />
-                <ReplyComment commentId={data.id} depth={depth + 1} maxDepth={maxDepth}/>
+                <ReplyComment
+                  commentId={data.id}
+                  username={username}
+                  comment={comment}
+                  anime_title={anime_title}
+                  anime_mal_id={anime_mal_id}
+                  user_email={user_email}
+                  depth={depth + 1}
+                  maxDepth={maxDepth}
+                />
               </div>
             </div>
           </div>
