@@ -45,16 +45,17 @@ export const ReplyComment = async ({
                   user_email={user_email}
                   commentId={data.id}
                 />
-                <ReplyComment
-                  commentId={data.id}
-                  username={username}
-                  comment={comment}
-                  anime_title={anime_title}
-                  anime_mal_id={anime_mal_id}
-                  user_email={user_email}
-                  depth={depth + 1}
-                  maxDepth={maxDepth}
-                />
+                {data.replyCount > 0 && (
+                  <ReplyComment
+                    username={username}
+                    comment={comment}
+                    anime_title={anime_title}
+                    anime_mal_id={anime_mal_id}
+                    user_email={user_email}
+                    depth={depth + 1}
+                    maxDepth={maxDepth}
+                  />
+                )}
               </div>
             </div>
           </div>
