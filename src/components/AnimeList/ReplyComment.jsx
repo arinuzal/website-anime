@@ -12,23 +12,33 @@ export const ReplyComment = async ({
   depth = 0,
   maxDepth = 5,
 }) => {
+  // Ambil semua balasan komentar dari database
   const dataUser = await prisma.replyComment.findMany({
     where: { commentId },
   });
-  const session = await authUserSession();
-  const user = session?.user;
-  console.log(dataUser);
 
+  // Ambil session untuk mengetahui user yang login
+  const session = await authUserSession();
+  const currentUser = session?.user;
+
+  console.log(dataUser); 
+
+  //Stop Rekursif
   if (depth > maxDepth) return null;
 
   return (
     <div className="w-full">
-      {dataUser.map((data) => {
+      {dataUser.map(async (data) => {
+        // Hitung jumlah balasan dari komentar ini
+        const replyCount = await prisma.replyComment.count({
+          where: { commentId: data.id },
+        });
+
         return (
           <div key={data.id} className="p-4 w-3/4">
             <div className="relative flex items-center gap-2">
               <div className="absolute top-1">
-                <img className="imageComment rounded" src={user?.image}></img>
+                <img className="imageComment rounded" src={data.userImage || currentUser?.image} />
               </div>
               <div className="pl-20 break-words w-64">
                 <p className="text-lg text-color-primary font-bold ml-2">
@@ -45,13 +55,15 @@ export const ReplyComment = async ({
                   user_email={user_email}
                   commentId={data.id}
                 />
-                {data.replyCount > 0 && (
+                {/* Jika ada balasan, render ReplyComment secara rekursif */}
+                {replyCount > 0 && (
                   <ReplyComment
                     username={username}
                     comment={comment}
                     anime_title={anime_title}
                     anime_mal_id={anime_mal_id}
                     user_email={user_email}
+                    commentId={data.id}
                     depth={depth + 1}
                     maxDepth={maxDepth}
                   />
