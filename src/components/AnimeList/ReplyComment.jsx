@@ -49,7 +49,7 @@ export const ReplyComment = async ({
                 </p>
                 <CommentResponse
                   username={username}
-                  comment={comment}
+                  comment={data.replyComment}
                   anime_title={anime_title}
                   anime_mal_id={anime_mal_id}
                   user_email={user_email}
@@ -59,7 +59,7 @@ export const ReplyComment = async ({
                 {replyCount > 0 && (
                   <ReplyComment
                     username={username}
-                    comment={comment}
+                    comment={data.replyComment}
                     anime_title={anime_title}
                     anime_mal_id={anime_mal_id}
                     user_email={user_email}
