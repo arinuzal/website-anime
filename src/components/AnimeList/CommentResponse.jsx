@@ -11,6 +11,7 @@ const CommentResponse = ({
   anime_mal_id,
   user_email,
   commentId,
+  createComment,
 }) => {
   const [showOptions, setShowOptions] = useState(false);
   const [showComment, setShowComment] = useState(false);
@@ -68,9 +69,11 @@ const CommentResponse = ({
       user_email,
       commentId
     };
-
+    
+    const method = isCreated ? "DELETE" : "POST"
+ 
     const response = await fetch("/api/v1/replyComment", {
-      method: "POST",
+      method: method,
       body: JSON.stringify(data),
     });
 
@@ -87,7 +90,7 @@ const CommentResponse = ({
   };
 
   return (
-    <div className="flex">
+    <div className="">
       <div className="flex relative text-color-primary flex items-center gap-3 pt-6">
         <button
           onClick={() => handleThumbs("thumbsUp")}
