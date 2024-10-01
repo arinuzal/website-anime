@@ -21,7 +21,7 @@ export const ReplyComment = async ({
   const session = await authUserSession();
   const currentUser = session?.user;
 
-  console.log(dataUser); 
+  // console.log(dataUser); 
 
   //Stop Rekursif
   if (depth > maxDepth) return null;

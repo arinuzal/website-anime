@@ -87,8 +87,8 @@ const CommentResponse = ({
   };
 
   return (
-    <div>
-      <div className="relative text-color-primary flex items-center gap-3 pt-6">
+    <div className="flex">
+      <div className="flex relative text-color-primary flex items-center gap-3 pt-6">
         <button
           onClick={() => handleThumbs("thumbsUp")}
           className="flex gap-2 hover:text-color-accent transition-all"
