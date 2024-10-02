@@ -13,20 +13,20 @@ export async function POST(request) {
 
 // DELETE method in API (Next.js)
 export async function DELETE(request) {
-  const { anime_mal_id, user_email } = await request.json();
+  const { comment, replyComment, anime_mal_id, user_email } = await request.json();
 
   try {
-    const deleteBookmark = await prisma.bookmark.deleteMany({
-      where: { anime_mal_id, user_email },
+    const deleteComment = await prisma.bookmark.deleteMany({
+      where: {comment, replyComment, anime_mal_id, user_email },
     });
 
-    if (deleteBookmark.count > 0) {
+    if (deleteComment.count > 0) {
       return Response.json({ status: 200, isDeleted: true });
     } else {
       return Response.json({ status: 404, isDeleted: false });
     }
   } catch (error) {
-    console.error("Error deleting bookmark:", error);
+    console.error("Error deleting comment:", error);
     return Response.json({ status: 500, isDeleted: false });
   }
 }

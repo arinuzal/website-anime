@@ -23,6 +23,7 @@ const CommentResponse = ({
     thumbsDown: 0,
   });
 
+  console.log(createComment)
   const handleThumbs = (thumbs) => {
     setThumbs((prevCounts) => ({
       ...prevCounts,
@@ -62,10 +63,18 @@ const CommentResponse = ({
     const Deletecomment = await response.json();
     if (Deletecomment.isDeleted) {
       setTimeout(function () {
-        setIsCreated(false);
+        // setIsCreated(false);
         router.refresh();
       }, 3000);
     }
+    setIsComment(!createComment)
+
+      // Menangani hasil dari API
+      if ((method === "DELETE" && bookmark.isDeleted)) {
+        setIsComment(!isComment);
+      } else {
+        alert("Error handling bookmark");
+      }
   };
 
   const handleCancelComment = () => {
