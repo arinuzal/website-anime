@@ -52,13 +52,12 @@ const CommentResponse = ({
       body: JSON.stringify(data),
     });
 
-    const Deletecomment = await response.json();
+    const deleteComment = await response.json();
 
-    console.log(Deletecomment)
-    if (Deletecomment.isDeleted) {
+    if (deleteComment.isDeleted) {
       setTimeout(function () {
         router.refresh();
-      }, 3000);
+      }, 1000);
     }
   };
 
