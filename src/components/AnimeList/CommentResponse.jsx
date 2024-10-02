@@ -23,7 +23,6 @@ const CommentResponse = ({
     thumbsDown: 0,
   });
 
-  console.log(createComment)
   const handleThumbs = (thumbs) => {
     setThumbs((prevCounts) => ({
       ...prevCounts,
@@ -43,38 +42,24 @@ const CommentResponse = ({
   };
 
   const handleDeleteComment = async () => {
-    // setIsComment((prev) => ! prev);
 
     const data = {
-      username,
-      comment,
-      replyComment,
-      anime_title,
-      anime_mal_id,
-      user_email,
       commentId
-    };
- 
+    }; 
+
     const response = await fetch("/api/v1/replyComment", {
       method: "DELETE",
       body: JSON.stringify(data),
     });
 
     const Deletecomment = await response.json();
+
+    console.log(Deletecomment)
     if (Deletecomment.isDeleted) {
       setTimeout(function () {
-        // setIsCreated(false);
         router.refresh();
       }, 3000);
     }
-    setIsComment(!createComment)
-
-      // Menangani hasil dari API
-      if ((method === "DELETE" && bookmark.isDeleted)) {
-        setIsComment(!isComment);
-      } else {
-        alert("Error handling bookmark");
-      }
   };
 
   const handleCancelComment = () => {
@@ -144,7 +129,7 @@ const CommentResponse = ({
           onClick={handleCommentReply}
           className="hover:text-color-accent transition-all font-bold text-lg"
         >
-          Balas
+          Reply
         </button>
 
         <button
