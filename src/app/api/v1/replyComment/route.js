@@ -1,6 +1,6 @@
 import prisma from "@/libs/prisma";
-import { comment } from "postcss";
 
+// POST method in API (Next.js)
 export async function POST(request) {
   const {
     username,
@@ -27,6 +27,7 @@ export async function POST(request) {
     return Response.json({ status: 500, isCreated: false });
   else return Response.json({ status: 200, isCreated: true });
 }
+
 
 // DELETE method in API (Next.js)
 export async function DELETE(request) {

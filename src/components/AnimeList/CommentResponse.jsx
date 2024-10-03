@@ -16,7 +16,6 @@ const CommentResponse = ({
   const [showOptions, setShowOptions] = useState(false);
   const [showComment, setShowComment] = useState(false);
   const [isCreated, setIsCreated] = useState(false);
-  const [isComment, setIsComment] = useState(createComment);
   const [replyComment, setReplyComment] = useState("");
   const [thumbs, setThumbs] = useState({
     thumbsUp: 0,
@@ -42,10 +41,9 @@ const CommentResponse = ({
   };
 
   const handleDeleteComment = async () => {
-
     const data = {
-      commentId
-    }; 
+      commentId,
+    };
 
     const response = await fetch("/api/v1/replyComment", {
       method: "DELETE",
@@ -84,11 +82,9 @@ const CommentResponse = ({
       anime_title,
       anime_mal_id,
       user_email,
-      commentId
+      commentId,
     };
-    
-    // const method = isCreated ? "DELETE" : "POST"
- 
+
     const response = await fetch("/api/v1/replyComment", {
       method: "POST",
       body: JSON.stringify(data),
