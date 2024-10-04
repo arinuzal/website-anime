@@ -54,7 +54,6 @@ export const ReplyComment = async ({
                   anime_mal_id={anime_mal_id}
                   user_email={user_email}
                   commentId={data.id}
-                  createComment={dataUser}
                 />
                 {/* Jika ada balasan, render ReplyComment secara rekursif */}
                 {replyCount > 0 && (

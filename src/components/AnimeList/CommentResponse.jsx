@@ -11,7 +11,6 @@ const CommentResponse = ({
   anime_mal_id,
   user_email,
   commentId,
-  createComment,
 }) => {
   const [showOptions, setShowOptions] = useState(false);
   const [showComment, setShowComment] = useState(false);

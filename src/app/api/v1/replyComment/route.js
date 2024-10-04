@@ -37,6 +37,9 @@ export async function DELETE(request) {
     const deleteComment = await prisma.replyComment.deleteMany({
       where: { id: commentId },
     });
+    const deleteComment2 = await prisma.comment.deleteMany({
+      where: { id: commentId },
+    });
 
     if (deleteComment.count > 0) {
       return Response.json({ status: 200, isDeleted: true });
