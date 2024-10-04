@@ -44,20 +44,14 @@ const CommentResponse = ({
       commentId,
     };
 
-    const responseComment = await fetch("/api/v1/comment", {
+    const response = await fetch("/api/v1/replyComment", {
       method: "DELETE",
       body: JSON.stringify(data),
     });
 
-    const responseReplyComment = await fetch("/api/v1/replyComment", {
-      method: "DELETE",
-      body: JSON.stringify(data),
-    });
+    const deleteComment = await response.json();
 
-    const deleteComment = await responseComment.json();
-    const deleteReplyComment = await responseReplyComment.json();
-
-    if (deleteComment.isDeleted || deleteReplyComment.isDeleted) {
+    if (deleteComment.isDeleted) {
       setTimeout(function () {
         router.refresh();
       }, 1000);

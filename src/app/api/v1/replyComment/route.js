@@ -37,17 +37,17 @@ export async function DELETE(request) {
     const deleteComment = await prisma.replyComment.deleteMany({
       where: { id: commentId },
     });
-    // const deleteComment2 = await prisma.comment.deleteMany({
-    //   where: { id: commentId },
-    // });
+    const deleteReplyComment = await prisma.comment.deleteMany({
+      where: { id: commentId },
+    });
 
-    if (deleteComment.count > 0) {
+    if (deleteComment.count || deleteReplyComment.count > 0) {
       return Response.json({ status: 200, isDeleted: true });
     } else {
       return Response.json({ status: 404, isDeleted: false });
     }
   } catch (error) {
-    console.error("Error deleting comment:", error);
+    console.error("Error deleting comment/replyComment:", error);
     return Response.json({ status: 500, isDeleted: false });
   }
 }
