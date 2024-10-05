@@ -134,7 +134,7 @@ const CommentResponse = ({
         </button>
 
         {showOptions && (
-          <div className="absolute left-52 rounded bg-color-secondary text-color-primary text-md">
+          <div className="flex absolute left-52 rounded bg-color-secondary text-color-primary text-md">
             <button
               onClick={handleDeleteComment}
               className="w-48 hover:bg-color-accent transition-all"
