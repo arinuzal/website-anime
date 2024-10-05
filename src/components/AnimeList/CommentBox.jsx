@@ -14,6 +14,7 @@ const CommentBox = async ({
   });
   const session = await authUserSession();
   const user = session?.user;
+  console.log(dataUserComment)
   return (
     <div className="pt-8">
       <div>
@@ -30,6 +31,9 @@ const CommentBox = async ({
                 <div className="pl-20 break-words w-full">
                   <p className="text-lg text-color-primary font-bold ml-2">
                     {data.username}
+                  </p>
+                  <p className="text-lg text-color-primary font-bold ml-2">
+                    {data.createdAt.toLocaleTimeString()}
                   </p>
                   <p className="text-md text-color-primary ml-2 mt-2">
                     {data.comment}
