@@ -1,6 +1,7 @@
 import prisma from "@/libs/prisma";
 import { authUserSession } from "@/libs/auth-libs";
 import CommentResponse from "./CommentResponse";
+import timeAgo from "./timeAgo";
 
 export const ReplyComment = async ({
   username,
@@ -41,8 +42,11 @@ export const ReplyComment = async ({
                 <img className="imageComment rounded" src={data.userImage || currentUser?.image} />
               </div>
               <div className="pl-20 break-words w-64">
-                <p className="text-lg text-color-primary font-bold ml-2">
+                <p className="text-lg text-color-accent font-bold ml-2">
                   {data.username}
+                </p>
+                <p className="text-sm text-color-gray font-bold ml-2">
+                  {timeAgo(data.createdAt)}
                 </p>
                 <p className="text-md text-color-primary ml-2 mt-2">
                   {data.replyComment}
