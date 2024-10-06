@@ -29,7 +29,7 @@ const CommentBox = async ({
                   <img className="imageComment rounded" src={user?.image}></img>
                 </div>
                 <div className="pl-20 break-words w-full">
-                  <p className="text-lg text-color-accent font-bold ml-2">
+                  <p className="text-lg text-color-sky font-bold ml-2">
                     {data.username}
                   </p>
                   <p className="text-sm text-color-gray font-bold ml-2">

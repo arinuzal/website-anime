@@ -23,6 +23,7 @@ module.exports = {
         tersier: "#0f172a",
         dark: '#030712',
         gray: '#475569',
+        sky: '#0284c7',
       }
     }
   },
