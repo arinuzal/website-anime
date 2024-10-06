@@ -42,7 +42,7 @@ export const ReplyComment = async ({
                 <img className="imageComment rounded" src={data.userImage || currentUser?.image} />
               </div>
               <div className="pl-20 break-words w-64">
-                <p className="text-lg text-color-accent font-bold ml-2">
+                <p className="text-lg text-color-sky font-bold ml-2">
                   {data.username}
                 </p>
                 <p className="text-sm text-color-gray font-bold ml-2">
