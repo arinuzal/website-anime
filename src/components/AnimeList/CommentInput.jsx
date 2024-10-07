@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
+  
   const [isCreated, setIsCreated] = useState(false);
   const [comment, setComment] = useState("");
   const [emojiCounts, setEmojiCounts] = useState({
