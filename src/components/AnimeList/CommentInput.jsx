@@ -17,9 +17,9 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
 
   const handleEmoji = (emoji) => {
     setEmojiCounts((prevCounts) => {
-      const total = Object.values(prevCounts).reduce((sum, count) => sum + count, 0);
+      const totalResponse = Object.values(prevCounts).reduce((sum, count) => sum + count, 0);
   
-      if (total === 0) {
+      if (totalResponse === 0) {
         return { ...prevCounts, [emoji]: 1 }; // Tambah emoji yang diklik
       } else {
         return {
@@ -35,7 +35,7 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
     });
   };
   
-  const totalResponse = Object.values(emojiCounts).reduce((a, b) => a + b, 0);
+  const totalResponse = Object.values(emojiCounts).reduce((sum, count) => sum + count, 0);
 
   const router = useRouter();
 
