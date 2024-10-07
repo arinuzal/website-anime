@@ -16,13 +16,25 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
   });
 
   const handleEmoji = (emoji) => {
-    setEmojiCounts((prevCounts) => ({
-      ...prevCounts,
-      [emoji]:
-        prevCounts[emoji] < 1 ? prevCounts[emoji] + 1 : prevCounts[emoji] - 1,
-    }));
+    setEmojiCounts((prevCounts) => {
+      const total = Object.values(prevCounts).reduce((sum, count) => sum + count, 0);
+  
+      if (total === 0) {
+        return { ...prevCounts, [emoji]: 1 }; // Tambah emoji yang diklik
+      } else {
+        return {
+          upvote: 0,
+          okee: 0,
+          funny: 0,
+          love: 0,
+          angry: 0,
+          sad: 0,
+          [emoji]: 1 // Reset semua emoji dan set emoji yang diklik menjadi 1
+        };
+      }
+    });
   };
-
+  
   const totalResponse = Object.values(emojiCounts).reduce((a, b) => a + b, 0);
 
   const router = useRouter();
