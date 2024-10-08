@@ -13,7 +13,7 @@ const Footer = () => {
       <div className="flex justify-center items-center mt-8">
         <p className="text-xl">Follow Us :</p>
       </div>
-      <div className="flex justify-center items-center mt-2 gap-2">
+      <div className="flex justify-center items-center mt-2 gap-3">
         <a
           className="hover:text-color-accent rounded transition-all"
           href="https://www.linkedin.com/in/arinuzal-rama-desta-a3419427b/"
