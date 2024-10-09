@@ -21,19 +21,9 @@ const CommentResponse = ({
     thumbsDown: 0,
   });
 
-  // const handleThumbs = (thumbs) => {
-  //   setThumbs((prevCounts) => ({
-  //     ...prevCounts,
-  //     [thumbs]:
-  //       prevCounts[thumbs] < 1
-  //         ? prevCounts[thumbs] + 1
-  //         : prevCounts[thumbs] - 1,
-  //   }));
-  // };
-
   const handleThumbs = (thumbs) => {
     setThumbs((prevCounts) => {
-      const totalResponse = Object.values().reduce(
+      const totalResponse = Object.values(prevCounts).reduce(
         (sum, count) => sum + count,
         0
       );
