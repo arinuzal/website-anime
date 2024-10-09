@@ -21,14 +21,32 @@ const CommentResponse = ({
     thumbsDown: 0,
   });
 
+  // const handleThumbs = (thumbs) => {
+  //   setThumbs((prevCounts) => ({
+  //     ...prevCounts,
+  //     [thumbs]:
+  //       prevCounts[thumbs] < 1
+  //         ? prevCounts[thumbs] + 1
+  //         : prevCounts[thumbs] - 1,
+  //   }));
+  // };
+
   const handleThumbs = (thumbs) => {
-    setThumbs((prevCounts) => ({
-      ...prevCounts,
-      [thumbs]:
-        prevCounts[thumbs] < 1
-          ? prevCounts[thumbs] + 1
-          : prevCounts[thumbs] - 1,
-    }));
+    setThumbs((prevCounts) => {
+      const totalResponse = Object.values().reduce(
+        (sum, count) => sum + count,
+        0
+      );
+      if (totalResponse === 0) {
+        return { ...prevCounts, [thumbs]: 1 };
+      } else {
+        return {
+          thumbsUp: 0,
+          thumbsDown: 0,
+          [thumbs]: 1,
+        };
+      }
+    });
   };
 
   const handleCommentOptions = () => {
