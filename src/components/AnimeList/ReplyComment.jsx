@@ -22,7 +22,7 @@ export const ReplyComment = async ({
   const session = await authUserSession();
   const currentUser = session?.user;
 
-  // console.log(dataUser); 
+  // console.log(dataUser);
 
   //Stop Rekursif
   if (depth > maxDepth) return null;
@@ -36,12 +36,15 @@ export const ReplyComment = async ({
         });
 
         return (
-          <div key={data.id} className="p-4 w-3/4">
+          <div key={data.id} className="p-2 w-full">
             <div className="relative flex items-center gap-2">
               <div className="absolute top-1">
-                <img className="imageComment rounded" src={data.userImage || currentUser?.image} />
+                <img
+                  className="imageComment rounded"
+                  src={data.userImage || currentUser?.image}
+                />
               </div>
-              <div className="pl-20 break-words w-64">
+              <div className="pl-20 break-words w-64 ">
                 <p className="text-lg text-color-sky font-bold ml-2">
                   {data.username}
                 </p>
@@ -51,29 +54,29 @@ export const ReplyComment = async ({
                 <p className="text-md text-color-primary ml-2 mt-2">
                   {data.replyComment}
                 </p>
-                <CommentResponse
-                  username={username}
-                  comment={data.replyComment}
-                  anime_title={anime_title}
-                  anime_mal_id={anime_mal_id}
-                  user_email={user_email}
-                  commentId={data.id}
-                />
-                {/* Jika ada balasan, render ReplyComment secara rekursif */}
-                {replyCount > 0 && (
-                  <ReplyComment
-                    username={username}
-                    comment={data.replyComment}
-                    anime_title={anime_title}
-                    anime_mal_id={anime_mal_id}
-                    user_email={user_email}
-                    commentId={data.id}
-                    depth={depth + 1}
-                    maxDepth={maxDepth}
-                  />
-                )}
               </div>
             </div>
+            <CommentResponse
+              username={username}
+              comment={data.replyComment}
+              anime_title={anime_title}
+              anime_mal_id={anime_mal_id}
+              user_email={user_email}
+              commentId={data.id}
+            />
+            {/* Jika ada balasan, render ReplyComment secara rekursif */}
+            {replyCount > 0 && (
+              <ReplyComment
+                username={username}
+                comment={data.replyComment}
+                anime_title={anime_title}
+                anime_mal_id={anime_mal_id}
+                user_email={user_email}
+                commentId={data.id}
+                depth={depth + 1}
+                maxDepth={maxDepth}
+              />
+            )}
           </div>
         );
       })}

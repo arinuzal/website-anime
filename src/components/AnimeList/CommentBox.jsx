@@ -38,23 +38,25 @@ const CommentBox = async ({
                   <p className="text-md text-color-primary ml-2 mt-2">
                     {data.comment}
                   </p>
-                  <CommentResponse
-                    username={username}
-                    comment={data.comment}
-                    anime_title={anime_title}
-                    anime_mal_id={anime_mal_id}
-                    user_email={user_email}
-                    commentId={data.id}
-                  />
-                  <ReplyComment
-                    username={username}
-                    comment={data.comment}
-                    anime_title={anime_title}
-                    anime_mal_id={anime_mal_id}
-                    user_email={user_email}
-                    commentId={data.id}
-                  />
                 </div>
+              </div>
+              <CommentResponse
+                username={username}
+                comment={data.comment}
+                anime_title={anime_title}
+                anime_mal_id={anime_mal_id}
+                user_email={user_email}
+                commentId={data.id}
+              />
+              <div className="p-2">
+                <ReplyComment
+                  username={username}
+                  comment={data.comment}
+                  anime_title={anime_title}
+                  anime_mal_id={anime_mal_id}
+                  user_email={user_email}
+                  commentId={data.id}
+                />
               </div>
             </div>
           );
