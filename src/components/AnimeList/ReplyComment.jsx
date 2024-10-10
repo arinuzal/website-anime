@@ -36,7 +36,7 @@ export const ReplyComment = async ({
         });
 
         return (
-          <div key={data.id} className="p-2 w-full">
+          <div key={data.id} className=" p-2 w-full">
             <div className="relative flex items-center gap-2">
               <div className="absolute top-1">
                 <img
@@ -64,19 +64,21 @@ export const ReplyComment = async ({
               user_email={user_email}
               commentId={data.id}
             />
-            {/* Jika ada balasan, render ReplyComment secara rekursif */}
-            {replyCount > 0 && (
-              <ReplyComment
-                username={username}
-                comment={data.replyComment}
-                anime_title={anime_title}
-                anime_mal_id={anime_mal_id}
-                user_email={user_email}
-                commentId={data.id}
-                depth={depth + 1}
-                maxDepth={maxDepth}
-              />
-            )}
+            <div className="p-2">
+              {/* Jika ada balasan, render ReplyComment secara rekursif */}
+              {replyCount > 0 && (
+                <ReplyComment
+                  username={username}
+                  comment={data.replyComment}
+                  anime_title={anime_title}
+                  anime_mal_id={anime_mal_id}
+                  user_email={user_email}
+                  commentId={data.id}
+                  depth={depth + 1}
+                  maxDepth={maxDepth}
+                />
+              )}
+            </div>
           </div>
         );
       })}
