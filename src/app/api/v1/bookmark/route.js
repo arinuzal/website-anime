@@ -10,9 +10,9 @@ export async function POST(request) {
     });
 
     if (createBookmark) {
-      return new Response(JSON.stringify({ status: 200, isCreated: true }), { status: 200 });
+      return Response.json({ status: 200, isCreated: true });
     } else {
-      return new Response(JSON.stringify({ status: 500, isCreated: false }), { status: 500 });
+      return Response.json({ status: 500, isCreated: false });
     }
   } catch (error) {
     console.error("Error creating bookmark:", error);
