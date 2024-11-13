@@ -1,9 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -13,37 +7,37 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Bookmark   {
-   id             Int @id @default(autoincrement())
-   anime_image    String?
-   anime_title    String?
-   anime_mal_id   String
-   user_email     String
+model bookmark {
+  id           Int     @id @default(autoincrement())
+  anime_mal_id String
+  user_email   String
+  anime_image  String?
+  anime_title  String?
 
-   @@unique([user_email, anime_mal_id])
+  @@unique([user_email, anime_mal_id], map: "Bookmark_user_email_anime_mal_id_key")
 }
 
-model Comment    {
-   id              Int @id @default(autoincrement())
-   username        String
-   comment         String
-   anime_title     String?
-   anime_mal_id    String
-   user_email      String
-   // replies         ReplyComment[]
-   createdAt       DateTime @default(now())
-   updatedAt       DateTime @updatedAt
+model comment {
+  id           Int      @id @default(autoincrement())
+  anime_mal_id String
+  user_email   String
+  comment      String
+  username     String
+  anime_title  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime
 }
 
-model ReplyComment    {
-   id              Int @id @default(autoincrement())
-   username        String
-   comment         String
-   replyComment    String
-   anime_title     String?
-   anime_mal_id    String
-   user_email      String
-   commentId       Int
-   // commentRelation Comment @relation(fields: [commentId], references: [id])
-   createdAt       DateTime @default(now())
+model replycomment {
+  id           Int      @id @default(autoincrement())
+  username     String
+  replyComment String
+  anime_title  String?
+  anime_mal_id String
+  user_email   String
+  createdAt    DateTime @default(now())
+  comment      String
+  commentId    Int
+
+  @@index([commentId], map: "ReplyComment_commentId_fkey")
 }

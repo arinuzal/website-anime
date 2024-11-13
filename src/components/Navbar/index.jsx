@@ -18,7 +18,7 @@ const Navbar = () => {
         <UserActionButton />
       </header>
 
-      <nav className="text-color-primary relative xl:pl-4 pl-0 mb-4 flex items-center xl:flex-row flex-col font-bold text-lg">
+      <nav className="text-color-primary relative xl:pl-4 pl-0 mb-4 gap-2 flex items-center xl:flex-row flex-col font-bold text-md">
         <NavbarComponents />
         <InputSearch />
       </nav>

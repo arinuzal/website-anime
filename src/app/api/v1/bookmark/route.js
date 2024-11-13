@@ -22,7 +22,7 @@ export async function POST(request) {
 
 // DELETE method in API (Next.js)
 export async function DELETE(request) {
-  const { anime_mal_id, user_email } = await request.json();
+  const { anime_image, anime_title, anime_mal_id, user_email } = await request.json();
 
   try {
     const deleteBookmark = await prisma.bookmark.deleteMany({
