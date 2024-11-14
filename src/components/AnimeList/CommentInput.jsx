@@ -1,4 +1,4 @@
-"use client";  // Pastikan ini ada di bagian atas
+"use client";
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -47,41 +47,33 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
   const handlePost = async (event) => {
     event.preventDefault();
 
-    if (comment.length <= 3 || comment.trim() === "") return;
+    if (comment.length <= 3 || comment.trim() == "") return;
 
     setIsCreated(true);
 
     const data = { username, comment, anime_title, anime_mal_id, user_email };
 
-    try {
-      const response = await fetch("/api/v1/comment", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-    
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-    
-      const Postcomment = await response.json();
-    
-      if (Postcomment.isCreated) {
-        setTimeout(() => {
-          setIsCreated(false);
-          router.refresh();
-        }, 3000);
-    
-        setComment("");
-      }
-    } catch (error) {
-      console.error("Error posting comment:", error);
-      setIsCreated(false);
-      alert("Error posting comment. Please try again.");
+    const response = await fetch("/api/v1/comment", {
+      method: "POST",
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data),
+    });
+
+    const Postcomment = await response.json();
+
+    if (Postcomment.isCreated) {
+      setTimeout(function () {
+        setIsCreated(false);
+        router.refresh();
+      }, 3000);
+
+      setComment("");
     }
-  }
+    return;
+  };
+
   return (
     <div className="gap-4 flex flex-col">
       <div className="flex justify-center items-center flex-col pt-10">
@@ -94,7 +86,7 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
             className="hover:text-color-accent hover:scale-105 transition-all"
             onClick={() => handleEmoji("upvote")}
           >
-            <h1>👍</h1>
+            <h1 className="">👍</h1>
             <h1 className="text-2xl font-bold text-center">
               {emojiCounts.upvote}
             </h1>
@@ -104,7 +96,7 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
             className="hover:text-color-accent hover:scale-105 transition-all"
             onClick={() => handleEmoji("okee")}
           >
-            <h1>👌</h1>
+            <h1 className="">👌</h1>
             <h1 className="text-2xl font-bold text-center">
               {emojiCounts.okee}
             </h1>
@@ -114,7 +106,7 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
             className="hover:text-color-accent hover:scale-105 transition-all"
             onClick={() => handleEmoji("funny")}
           >
-            <h1>😁</h1>
+            <h1 className="">😁</h1>
             <h1 className="text-2xl font-bold text-center">
               {emojiCounts.funny}
             </h1>
@@ -124,7 +116,7 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
             className="hover:text-color-accent hover:scale-105 transition-all"
             onClick={() => handleEmoji("love")}
           >
-            <h1>😘</h1>
+            <h1 className="">😘</h1>
             <h1 className="text-2xl font-bold text-center">
               {emojiCounts.love}
             </h1>
@@ -134,7 +126,7 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
             className="hover:text-color-accent hover:scale-105 transition-all"
             onClick={() => handleEmoji("angry")}
           >
-            <h1>😤</h1>
+            <h1 className="">😤</h1>
             <h1 className="text-2xl font-bold text-center">
               {emojiCounts.angry}
             </h1>
@@ -144,7 +136,7 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
             className="hover:text-color-accent hover:scale-105 transition-all"
             onClick={() => handleEmoji("sad")}
           >
-            <h1>🥺</h1>
+            <h1 className="">🥺</h1>
             <h1 className="text-2xl font-bold text-center">
               {emojiCounts.sad}
             </h1>
@@ -153,6 +145,7 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
         </div>
       </div>
       <p className="text-2xl text-color-primary font-bold mt-4">Comment :</p>
+      {}
       <div className="w-full h-1 bg-color-accent"></div>
       {isCreated && (
         <p className="text-xl text-color-primary">
@@ -175,5 +168,4 @@ const CommentInput = ({ username, anime_title, anime_mal_id, user_email }) => {
     </div>
   );
 };
-
 export default CommentInput;

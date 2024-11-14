@@ -51,12 +51,12 @@ const CommentResponse = ({
     const data = {
       commentId,
     };
-
+    
     const response = await fetch("/api/v1/replyComment", {
       method: "DELETE",
       body: JSON.stringify(data),
     });
-
+    
     const deleteComment = await response.json();
 
     if (deleteComment.isDeleted) {
@@ -111,7 +111,7 @@ const CommentResponse = ({
 
   return (
     <div className="pt-2">
-      <div className="flex relative text-color-primary flex items-center gap-3">
+      <div className="flex relative text-color-primary items-center gap-3">
         <button
           onClick={() => handleThumbs("thumbsUp")}
           className="flex gap-2 hover:text-color-accent transition-all"

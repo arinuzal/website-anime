@@ -25,10 +25,10 @@ model comment {
   username     String
   anime_title  String?
   createdAt    DateTime @default(now())
-  updatedAt    DateTime
+  updatedAt    DateTime @updatedAt
 }
 
-model replycomment {
+model replyComment {
   id           Int      @id @default(autoincrement())
   username     String
   replyComment String

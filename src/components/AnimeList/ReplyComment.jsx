@@ -11,7 +11,7 @@ export const ReplyComment = async ({
   user_email,
   commentId,
   depth = 0,
-  maxDepth = 5,
+  maxDepth = 0,
 }) => {
   // Ambil semua balasan komentar dari database
   const dataUser = await prisma.replyComment.findMany({
@@ -21,8 +21,6 @@ export const ReplyComment = async ({
   // Ambil session untuk mengetahui user yang login
   const session = await authUserSession();
   const currentUser = session?.user;
-
-  // console.log(dataUser);
 
   //Stop Rekursif
   if (depth > maxDepth) return null;

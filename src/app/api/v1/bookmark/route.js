@@ -4,7 +4,7 @@ import Cors from "cors";
 // Inisialisasi CORS
 const cors = Cors({
   methods: ["GET", "POST", "OPTIONS", "DELETE"],
-  origin: "https://ramanimelist.vercel.app", // Sesuaikan dengan domain frontend Anda
+  origin: "http://ramanimelist.vercel.app", // Sesuaikan dengan domain frontend Anda
 });
 
 // Middleware untuk menjalankan CORS
