@@ -8,8 +8,6 @@ import CommentInput from "@/components/AnimeList/CommentInput";
 import CommentBox from "@/components/AnimeList/CommentBox";
 import InfoAnime from "@/components/AnimeList/InfoAnime";
 
-export const maxDuration = 300
-
 const Page = async ({ params: { id } }) => {
   const anime = await getAnimeResponse(`anime/${id}`);
   const session = await authUserSession();
@@ -17,7 +15,6 @@ const Page = async ({ params: { id } }) => {
   const bookmark = await prisma.bookmark.findFirst({
     where: { user_email: user?.email, anime_mal_id: id },
   });
-
 
   return (
     <div>

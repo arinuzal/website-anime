@@ -3,8 +3,6 @@ import { authUserSession } from "@/libs/auth-libs";
 import prisma from "@/libs/prisma";
 import Link from "next/link";
 
-export const maxDuration = 300
-
 const Page = async () => {
   const user = await authUserSession();
   const comments = await prisma.comment.findMany({
