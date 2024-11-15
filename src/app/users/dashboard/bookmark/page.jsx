@@ -4,6 +4,8 @@ import Link from "next/link";
 import { authUserSession } from "@/libs/auth-libs";
 import prisma from "@/libs/prisma";
 
+export const maxDuration = 300
+
 const Page = async ({ id }) => {
   const user = await authUserSession();
   const bookmark = await prisma.bookmark.findMany({
