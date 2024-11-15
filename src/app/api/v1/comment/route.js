@@ -15,7 +15,7 @@ export async function POST(req) {
       status: 200,
     });
   } catch (error) {
-    console.error("Error creating bookmark:", error);
+    console.error("Error creating comment:", error);
     return new Response(JSON.stringify({ status: 500, isCreated: false }), {
       status: 500,
     });
