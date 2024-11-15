@@ -1,5 +1,7 @@
 import prisma from "@/libs/prisma";
 
+export const maxDuration = 300
+
 export async function POST(req) {
   const { username, comment, anime_title, anime_mal_id, user_email } =
     await req.json();
