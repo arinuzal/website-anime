@@ -1,7 +1,5 @@
 import prisma from "@/libs/prisma";
 
-// Durasi maksimal untuk request (bisa disesuaikan)
-export const maxDuration = 300;
 
 export async function POST(req) {
   // Membaca body request dengan benar menggunakan req.json()

@@ -1,7 +1,5 @@
 import prisma from "@/libs/prisma";
 
-export const maxDuration = 300
-
 // POST method in API (Next.js)
 export async function POST(request) {
   const {
