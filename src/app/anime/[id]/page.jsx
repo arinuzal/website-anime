@@ -8,18 +8,26 @@ import CommentInput from "@/components/AnimeList/CommentInput";
 import CommentBox from "@/components/AnimeList/CommentBox";
 import InfoAnime from "@/components/AnimeList/InfoAnime";
 
-const Page = async ({ params, req }) => {
+export async function generateStaticParams() {
+  // Optionally pre-render popular anime IDs
+  return [];
+}
+
+export default async function page({ params }) {
   const { id } = params;
 
   try {
-    // Ambil data anime dari API eksternal
-    const anime = await getAnimeResponse(`anime/${id}`);
+    // Fetch anime data with ISR enabled
+    const res = await fetch(`https://api.jikan.moe/v4/anime/${id}`, {
+      next: { revalidate: 60 }, // Revalidate every 60 seconds
+    });
+    const anime = await res.json();
 
-    // Ambil sesi pengguna
-    const session = await authUserSession(req);
+    // Fetch user session
+    const session = await authUserSession();
     const user = session?.user || null;
 
-    // Ambil data bookmark jika user login
+    // Fetch bookmark data if user is logged in
     let bookmark = null;
     if (user) {
       bookmark = await prisma.bookmark.findFirst({
@@ -172,5 +180,3 @@ const Page = async ({ params, req }) => {
     return <p>Error fetching data...</p>;
   }
 };
-
-export default Page;
