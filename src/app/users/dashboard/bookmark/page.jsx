@@ -9,8 +9,7 @@ export async function generateStaticParams() {
   return [];
 }
 
-export default async function Page({ params }) {
-  const { id } = params; // Ensure that the ID is passed in the params
+export default async function Page() {
 
   try {
     // Fetch user session
