@@ -9,6 +9,12 @@ export const authOption = {
     }),
   ],
   secret: process.env.NEXTAUTH_SECRET,
+  callbacks: {
+    async redirect({ url, baseUrl }) {
+      // Redirect pengguna ke halaman yang sesuai
+      return url.startsWith(baseUrl) ? url : baseUrl;
+    },
+  },
 };
 
 const handler = NextAuth(authOption);
