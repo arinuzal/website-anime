@@ -15,6 +15,9 @@ export const authOption = {
       return url.startsWith(baseUrl) ? url : baseUrl;
     },
   },
+  pages: {
+    signIn: "/auth/signin", // Halaman login (opsional)
+  },
 };
 
 const handler = NextAuth(authOption);
