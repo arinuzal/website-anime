@@ -132,3 +132,27 @@
   @keyframes s5 {
     100% {transform: rotate(1turn)}
   }
+
+  /* Scrollbar base */
+::-webkit-scrollbar {
+  height: 8px; /* Adjust height of horizontal scrollbar */
+  width: 12px; /* Adjust width of vertical scrollbar */
+  background: #2c2c2c; /* Darker background for the scrollbar */
+}
+
+/* Scrollbar thumb */
+::-webkit-scrollbar-thumb {
+  background: #4b4b4b; /* Slightly lighter thumb color */
+  border-radius: 10px; /* Rounded edges for the thumb */
+  transition: background 0.3s; /* Smooth transition on hover */
+}
+
+/* Scrollbar thumb hover effect */
+::-webkit-scrollbar-thumb:hover {
+  background:#9ca3af; /* Change to accent color on hover */
+}
+
+/* Scrollbar corner (where the two scrollbars meet) */
+::-webkit-scrollbar-corner {
+  background: #2c2c2c; /* Match the background of the scrollbar */
+}
