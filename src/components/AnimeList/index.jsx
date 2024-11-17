@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const AnimeList = ({ api }) => {
   return (
-    <div className="group grid xl:grid-cols-5 lg:grid-cols-5 md:grid-cols-4 sm:grid-cols-3 grid-cols-2 px-6">
+    <div className="group grid 2xl:grid-cols-6 xl:grid-cols-5 lg:grid-cols-5 md:grid-cols-4 sm:grid-cols-3 grid-cols-2 px-6">
       {api.data?.map((anime, index) => {
         return (
           <Link
