@@ -42,6 +42,7 @@
 
 .imageAnime {
     width: 100%;
+    min-width: 250px;
     min-height: 200px;
     max-height: 250px;
     transition: .3s ease all;
