@@ -8,7 +8,7 @@ export const UserActionButton = async () => {
   const actionURL = user ? "/api/auth/signout" : "/api/auth/signin";
 
   return (
-    <div className="absolute lg:pt-0 pt-20 flex justify-center items-center right-3 w-72">
+    <div className="absolute lg:pt-0 pt-20 flex justify-center items-center lg:right-3 right-0 lg:w-72 w-full">
       <div className="flex items-center">
       {user ? (
         <div className="font-bold text-lg text-color-primary bg-color-secondary px-6 py-3 hover:bg-color-accent transition-all">

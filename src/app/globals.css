@@ -9,6 +9,10 @@
     box-sizing: border-box;
 }
 
+* {
+  outline: 1px solid red;
+}
+
 .btn-clicked {
     background-color: #27AE60; 
     color: white;

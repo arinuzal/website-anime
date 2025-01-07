@@ -7,7 +7,7 @@ import NavbarComponents from "./NavbarComponents";
 const Navbar = () => {
   return (
     <div>
-      <header className="flex-wrap bg-color-dark flex justify-center items-center lg:h-28 h-44">
+      <header className="flex-wrap bg-color-dark flex justify-center items-center lg:h-28 h-44 w-full">
         <UserProfile />
         <Link
           href="/"
