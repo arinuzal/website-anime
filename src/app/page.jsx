@@ -61,16 +61,16 @@ const Page = () => {
       ) : (
         <>
           <section>
-            {/* <Header
+            <Header
               title="Top Anime"
               linkHref="/anime-list"
               linkTitle="View more"
-            /> */}
+            />
             <AnimeList api={animeData.topAnime} />
           </section>
 
           <section>
-            {/* <Header title="Recommendations" /> */}
+            <Header title="Recommendations" />
             <AnimeList api={animeData.recommendations} />
           </section>
         </>

@@ -13,6 +13,10 @@
   outline: 1px solid red;
 }
 
+body {
+  overflow-x: hidden;
+}
+
 .btn-clicked {
     background-color: #27AE60; 
     color: white;
