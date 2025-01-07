@@ -42,18 +42,13 @@
 
 .imageAnime {
     width: 100%;
-    min-width: 250px;
-    min-height: 200px;
-    max-height: 250px;
+    max-width: 250px;
+    max-height: 240px;
     transition: .3s ease all;
     -webkit-transition: .3s ease all;
     -moz-transition: .3s ease all;
     -ms-transition: .3s ease all;
     -o-transition: .3s ease all;
-}
-
-.parentAnime {
-    clip-path: polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
 }
 
 .parentAnime:hover {

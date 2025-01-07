@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const Header = ({ title, linkHref, linkTitle }) => {
   return (
-    <div className="flex justify-between items-center p-2 mt-10">
+    <div className="flex justify-between items-center p-2 mt-8">
       <div className="bg-linear-gradient rounded w-full">
         <h1 className="ml-2 text-2xl font-bold text-color-primary">{title}</h1>
       </div>
