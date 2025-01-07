@@ -6,28 +6,23 @@ import NavbarComponents from "./NavbarComponents";
 
 const Navbar = () => {
   return (
-    <>
-      <header className="flex lg:justify-end justify-center flex-wrap bg-color-dark w-full h-auto lg:h-28 py-6 lg:mb-6 mb-0 px-4">
+    <div>
+      <header className="flex-wrap bg-color-dark flex justify-center items-center lg:h-28 h-44">
         <UserProfile />
-        <div className="w-full text-center">
-          <Link
-            href="/"
-            className="text-center rounded text-color-accent font-bold text-xl lg:text-2xl"
-          >
-            RAM<span className="text-color-primary">ANIMELIST</span>
-          </Link>
-        </div>
-        <div className="flex justify-end items-center">
-          <UserActionButton />
-        </div>
+        <Link
+          href="/"
+          className="absolute lg:top-auto top-9 text-center rounded text-color-accent font-bold text-2xl"
+        >
+          RAM<span className="text-color-primary">ANIMELIST</span>
+        </Link>
+        <UserActionButton />
       </header>
 
-      <nav className="text-color-primary flex flex-wrap gap-4 justify-center items-center xl:pl-4 pl-0 mb-4 font-bold text-md">
+      <nav className="text-color-primary relative xl:pl-4 pl-0 mb-4 gap-2 flex items-center xl:flex-row flex-col font-bold text-md">
         <NavbarComponents />
         <InputSearch />
       </nav>
-    </>
+    </div>
   );
 };
-
 export default Navbar;

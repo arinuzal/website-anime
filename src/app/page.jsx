@@ -19,11 +19,11 @@ const Page = () => {
 
   const [animeData, setAnimeData] = useState({ topAnime: [], recommendations: [] });
   const [limit, setLimit] = useState(() => calculateLimit());
-  const [loading, setLoading] = useState(true); // Untuk menandai proses loading
+  const [loading, setLoading] = useState(true); 
 
   useEffect(() => {
     const fetchData = async () => {
-      setLoading(true); // Tandai sedang loading
+      setLoading(true);
       try {
         const [topAnime, recommendations] = await Promise.all([
           getAnimeResponse("top/anime", `limit=${limit}`),
@@ -37,7 +37,7 @@ const Page = () => {
       } catch (error) {
         console.error("Error fetching data:", error);
       } finally {
-        setLoading(false); // Tandai loading selesai
+        setLoading(false); 
       }
     };
 

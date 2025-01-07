@@ -8,7 +8,7 @@ const AnimeList = ({ api }) => {
         return (
           <Link
             href={`/anime/${anime.mal_id}`}
-            className="parentAnime hover:opacity-1 hover:scale-105 w-full h-full group-hover:[&:not(:hover)]:opacity-30 transition-all 
+            className="parentAnime hover:opacity-1 hover:scale-105 w-full h-full group-hover:[&:not(:hover)]:opacity-30 transition-transform duration-300 
             relative flex justify-center items-center cursor-pointer text-color-primary"
             key={index}
           >
@@ -20,12 +20,12 @@ const AnimeList = ({ api }) => {
               height={350}
             />
             {anime.episodes && (
-              <div className="mt-4 absolute top-0 left-0 bg-color-dark w-28 bg-opacity-50">
+              <div className="lg:text-md text-sm mt-4 absolute top-0 left-0 bg-color-dark w-24 bg-opacity-50">
                 <h1>🖥️Episode {anime.episodes}</h1>
               </div>
             )}
             {anime.score && (
-              <div className="mt-4 absolute right-0 top-0 bg-color-accent w-14">
+              <div className="lg:text-md text-sm mt-4 absolute right-0 top-0 bg-color-accent w-12 text-center">
                 <h1>⭐{anime.score}</h1>
               </div>
             )}

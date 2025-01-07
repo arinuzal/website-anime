@@ -52,36 +52,24 @@
 }
 
 .parentAnime:hover {
-    .icon {
-        opacity: 1;
-        visibility: visible;
-        transition: .5s ease all;
-        -webkit-transition: .3s ease all;
-        -moz-transition: .3s ease all;
-        -ms-transition: .3s ease all;
-        -o-transition: .3s ease all;
-    }
-    .childAnime {
-        overflow: hidden;
-        height: 110px;
-        transition: .5s ease all;
-        -webkit-transition: .3s ease all;
-        -moz-transition: .3s ease all;
-        -ms-transition: .3s ease all;
-        -o-transition: .3s ease all;
-    } 
+  .icon {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+  }
 
-    .titleAnime {
-      height: 100px;  
+  .childAnime {
+      overflow: hidden;
+      height: 110px;
+      transition: height 0.5s ease, overflow 0.5s ease;
+  }
+
+  .titleAnime {
+      height: 100px;
       max-height: none;
-      transition: .5s ease all;
-      -webkit-transition: .3s ease all;
-      -moz-transition: .3s ease all;
-      -ms-transition: .3s ease all;
-      -o-transition: .3s ease all;  
-    }
+      transition: height 0.5s ease, max-height 0.5s ease;
+  }
 }
-
 .imageComment {
     width: 70px;
     min-height: 70px;
