@@ -8,7 +8,7 @@ import {
 
 const Footer = () => {
   return (
-    <footer className="w-full text-color-primary h-60 mt-16 flex-wrap">
+    <footer className="w-full text-color-primary mt-16 flex-wrap px-6">
       <div className="bg-color-accent h-1 mt-10"></div>
       <div className="flex justify-center items-center mt-8">
         <p className="text-xl">Follow Us :</p>

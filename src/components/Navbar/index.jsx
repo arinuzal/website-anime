@@ -6,7 +6,7 @@ import NavbarComponents from "./NavbarComponents";
 
 const Navbar = () => {
   return (
-    <div>
+    <div className="px-6">
       <header className="flex lg:justify-end justify-center flex-wrap bg-color-dark w-full h-auto lg:h-28 py-6 mb-4 px-4">
         <UserProfile />
         <div className="w-full text-center">
@@ -22,7 +22,7 @@ const Navbar = () => {
         </div>
       </header>
 
-      <nav className="text-color-primary flex flex-wrap gap-4 justify-center items-center xl:pl-4 pl-0 mb-4 font-bold text-md mx-2">
+      <nav className="text-color-primary flex flex-wrap gap-4 justify-center items-center xl:pl-4 pl-0 mb-4 font-bold text-md mx-6">
         <NavbarComponents />
         <InputSearch />
       </nav>
