@@ -60,7 +60,7 @@ const Page = () => {
         <div>Loading...</div> 
       ) : (
         <>
-          <section>
+          {/* <section>
             <Header
               title="Top Anime"
               linkHref="/anime-list"
@@ -72,7 +72,7 @@ const Page = () => {
           <section>
             <Header title="Recommendations" />
             <AnimeList api={animeData.recommendations} />
-          </section>
+          </section> */}
         </>
       )}
     </>
