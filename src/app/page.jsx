@@ -57,7 +57,7 @@ const Page = () => {
   return (
     <>
       {loading ? (
-        <div>Loading...</div> // Placeholder loading
+        <div>Loading...</div> 
       ) : (
         <>
           <section>
