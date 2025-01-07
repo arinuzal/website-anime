@@ -19,12 +19,12 @@ export default function RootLayout({ children }) {
         className={`${gabarito.className} bg-color-dark scrollable-content`}
         suppressHydrationWarning={true}
       >
-        {/* <Navbar /> */}
+        <Navbar />
         <div className="bg-black text-white">
           <div></div>
           {children}
         </div>
-        {/* <Footer /> */}
+        <Footer />
       </body>
     </html>
   );
