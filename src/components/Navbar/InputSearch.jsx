@@ -22,7 +22,7 @@ const InputSearch = () => {
   };
   
   return (
-    <div className="relative w-56 xl:ml-5 bg-color-accent p-1 rounded xl:mt-0 mt-4">
+    <div className="relative w-56 xl:ml-5 bg-color-accent p-1 rounded">
       <input
         placeholder="Search anime..."
         onKeyDown={handleSearch}
